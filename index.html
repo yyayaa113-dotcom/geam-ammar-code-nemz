@@ -16,7 +16,7 @@
       min-height: 100vh;
     }
     .glass {
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.18);
     }
@@ -50,6 +50,12 @@
     .cn-red { background: linear-gradient(145deg, #dc2626, #991b1b); border: 2px solid #fca5a5; color: #fff; }
     .cn-neutral { background: linear-gradient(145deg, #fef3c7, #e7e5e4); border: 2px solid #d6d3d1; color: #1c1917; }
     .cn-assassin { background: linear-gradient(145deg, #09090b, #18181b); border: 2px solid #ef4444; color: #f87171; box-shadow: 0 0 18px rgba(239, 68, 68, 0.55); }
+    .cat-art {
+      background: linear-gradient(180deg, #dceaf7 0%, #c8dff3 100%);
+      border-bottom: 3px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+    }
     .hidden-el { display: none !important; }
   </style>
 </head>
@@ -167,10 +173,11 @@
       <!-- اختيار فئات سين جيم (الحد الأقصى 6 فئات) -->
       <div id="sjCategoryPickerBox" class="glass rounded-3xl p-6 hidden-el">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-xl font-black text-cyan-300">🎯 اختر فئات سين جيم (الحد المسموح: 6 فئات)</h2>
-          <span id="sjSelectedCount" class="bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 px-3 py-1 rounded-full text-xs font-black">المختار: 0 / 6</span>
+          <h2 class="text-xl font-black text-orange-400">🎯 اختر فئات سين جيم (الحد المسموح: 6 فئات)</h2>
+          <span id="sjSelectedCount" class="bg-orange-500/20 border border-orange-400/70 text-orange-200 px-3 py-1 rounded-full text-xs font-black">المختار: 0 / 6</span>
         </div>
-        <div id="sjPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        <div id="sjSectionFilters" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="sjPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 max-h-[520px] overflow-y-auto p-1"></div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4">
@@ -229,7 +236,6 @@
         </div>
       </div>
 
-      <!-- إرسال هنت من القائد البشري -->
       <div class="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 mb-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -320,7 +326,7 @@
 
   <script>
     let channel = null;
-    try { channel = new BroadcastChannel('wanasah_v5_sync'); } catch (e) {}
+    try { channel = new BroadcastChannel('wanasah_v6_sync'); } catch (e) {}
 
     const CN_WORDS = [
       'ثمن','بلورة','صامولة','لحن','شعرة','شاهد','خطاب','صيف','عصير','دقيقة',
@@ -331,140 +337,121 @@
       'موجة','بركان','غابة','سيف','تاج','مرآة','سفينة','ثلج','جسر','خيمة'
     ];
 
-    // مكتبة فئات سين جيم (كل فئة: 2x200, 2x400, 2x600)
+    const SJ_SECTIONS = {
+      all: 'الكل',
+      series_movies: 'مسلسلات وأفلام',
+      football: 'كرة القدم',
+      games: 'ألعاب',
+      general: 'عام',
+      islamic: 'إسلامي',
+      countries: 'دول',
+      letters: 'حروف',
+      gulf_art: 'فن خليجي',
+      foreign_art: 'فن أجنبي'
+    };
+
+    function makePack(title, t1, t2, t3) {
+      return [
+        { pts: 200, q: `[${title}] سؤال تمهيدي عن ${t1} — ما المعلومة الأبرز؟`, a: `إجابة ${t1} (200)` },
+        { pts: 200, q: `[${title}] سؤال سريع في ${t2} — اذكر مثالاً واحداً.`, a: `مثال ${t2} (200)` },
+        { pts: 400, q: `[${title}] سؤال متوسط في ${t3} — ما الفرق الأساسي؟`, a: `الفرق في ${t3} (400)` },
+        { pts: 400, q: `[${title}] اربط بين ${t1} و${t2} في جملة صحيحة.`, a: `ربط ${t1} مع ${t2}` },
+        { pts: 600, q: `[${title}] تحدي المتقدمين: ما أندر معلومة في ${t3}؟`, a: `معلومة متقدمة في ${t3}` },
+        { pts: 600, q: `[${title}] سؤال الحسم: اذكر تفصيلاً دقيقاً عن ${title}.`, a: `تفصيل الحسم في ${title}` }
+      ];
+    }
+
+    function makeCardSvg(accent = '#1e293b', badge = '★', secondary = '#f97316') {
+      return `
+        <svg viewBox="0 0 160 120" class="w-full h-24">
+          <rect width="160" height="120" fill="#d7e8f7"/>
+          <circle cx="80" cy="42" r="18" fill="#e2c7b3" stroke="#111827" stroke-width="3"/>
+          <path d="M44 114 C46 76, 114 76, 116 114 Z" fill="${accent}" stroke="#111827" stroke-width="3"/>
+          <circle cx="128" cy="28" r="14" fill="${secondary}" stroke="#111827" stroke-width="2.5"/>
+          <text x="128" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">${badge}</text>
+        </svg>
+      `;
+    }
+
     const SJ_LIBRARY = {
-      stranger_things: {
-        title: 'Stranger Things',
-        qs: [
-          { pts: 200, q: 'ما اسم البعد الموازي المظلم في Stranger Things؟', a: 'العالم المقلوب (Upside Down)' },
-          { pts: 200, q: 'ما هو الرقم الموشوم على معصم إلفن؟', a: '011' },
-          { pts: 400, q: 'ما اسم لعبة الطاولة التي يلعبها الأطفال في بداية المسلسل؟', a: 'Dungeons & Dragons' },
-          { pts: 400, q: 'ما اسم المختبر الحكومي المسؤول عن التجارب في هوكينز؟', a: 'مختبر هوكينز الوطني' },
-          { pts: 600, q: 'ما هو الاسم الحقيقي لشرير الموسم الرابع؟', a: 'هنري كريل (Vecna)' },
-          { pts: 600, q: 'ما اسم الأغنية التي أنقذت ماكس في الموسم الرابع؟', a: 'Running Up That Hill' }
-        ]
-      },
-      breaking_bad: {
-        title: 'Breaking Bad',
-        qs: [
-          { pts: 200, q: 'ما اسم شريك والتر وايت في الطبخ؟', a: 'جيسي بينكمان' },
-          { pts: 200, q: 'ما هو اللقب الذي اشتهر به والتر وايت؟', a: 'هايزنبرغ (Heisenberg)' },
-          { pts: 400, q: 'ما اسم سلسلة مطاعم الدجاج الشهيرة في المسلسل؟', a: 'Los Pollos Hermanos' },
-          { pts: 400, q: 'ما اسم المحامي المحتال في المسلسل؟', a: 'سول غودمان (Saul Goodman)' },
-          { pts: 600, q: 'ما اسم المادة الكيميائية التي كان والتر يسرقها من المصنع؟', a: 'ميثيل أمين (Methylamine)' },
-          { pts: 600, q: 'في أي مدينة تدور أحداث المسلسل؟', a: 'ألباكركي (نيو مكسيكو)' }
-        ]
-      },
-      got: {
-        title: 'Game of Thrones',
-        qs: [
-          { pts: 200, q: 'ما هو شعار عائلة ستارك؟', a: 'الذئب الرهيب (Winter is Coming)' },
-          { pts: 200, q: 'من هي أم التنانين؟', a: 'دينيريس تارغاريان' },
-          { pts: 400, q: 'ما اسم السيف المصنوع من الفولاذ الفاليري لدى جون سنو؟', a: 'Longclaw (مخلب طويل)' },
-          { pts: 400, q: 'من الذي قتل الملك المجنون إيريس؟', a: 'جيمي لانستر' },
-          { pts: 600, q: 'ما اسم مدينة المرتزقة التي انضمت إليها آريا؟', a: 'برافوس (Braavos)' },
-          { pts: 600, q: 'من الذي أصبح ملكاً على ويستروس في النهاية؟', a: 'بران ستارك' }
-        ]
-      },
-      dark: {
-        title: 'مسلسل Dark',
-        qs: [
-          { pts: 200, q: 'ما اسم البلدة التي تدور فيها أحداث المسلسل؟', a: 'ويندن (Winden)' },
-          { pts: 200, q: 'ما هي الدورة الزمنية الأساسية في المسلسل؟', a: 'كل 33 سنة' },
-          { pts: 400, q: 'ما اسم الكهف الذي يربط الأزمنة؟', a: 'كهف ويندن' },
-          { pts: 400, q: 'من هو زعيم منظمة سيكوس (Sic Mundus)؟', a: 'آدم (يوناس المستقبلي)' },
-          { pts: 600, q: 'ما اسم العالم الموازي الذي تظهر فيه مارثا بدور مختلف؟', a: 'عالم إيفا' },
-          { pts: 600, q: 'ما اسم المحطة النووية في البلدة؟', a: 'محطة ويندن النووية' }
-        ]
-      },
-      peaky: {
-        title: 'Peaky Blinders',
-        qs: [
-          { pts: 200, q: 'ما اسم زعيم عصابة بيكي بلايندرز؟', a: 'توماس شيلبي' },
-          { pts: 200, q: 'في أي مدينة تدور أحداث المسلسل؟', a: 'برمنغهام' },
-          { pts: 400, q: 'ما اسم الحانة الخاصة بعائلة شيلبي؟', a: 'ذا غاريسون (The Garrison)' },
-          { pts: 400, q: 'ما الذي كانت تخفيه العصابة داخل قبعاتها؟', a: 'شفرات حلاقة' },
-          { pts: 600, q: 'ما اسم العمة المدبرة في العائلة؟', a: 'بولي غراي' },
-          { pts: 600, q: 'ما اسم السياسي الفاشي الذي واجهه تومي في المواسم الأخيرة؟', a: 'أوزوالد موزلي' }
-        ]
-      },
-      movies: {
-        title: 'أفلام عالمية (Inception / Interstellar)',
-        qs: [
-          { pts: 200, q: 'ما اسم مخرج فيلم Inception و Interstellar؟', a: 'كريستوفر نولان' },
-          { pts: 200, q: 'ما اسم الكوكب المائي في فيلم Interstellar؟', a: 'ميلر (Miller)' },
-          { pts: 400, q: 'ما هي الأداة التي كان يستخدمها كوب للتحقق من الواقع؟', a: 'البلبل (Totem)' },
-          { pts: 400, q: 'ما اسم الثقب الأسود في Interstellar؟', a: 'غارجانتوا (Gargantua)' },
-          { pts: 600, q: 'ما اسم أعمق مستوى في الأحلام داخل Inception؟', a: 'الليمبو (Limbo)' },
-          { pts: 600, q: 'ما اسم الروبوت الصريح في Interstellar؟', a: 'TARS' }
-        ]
-      },
-      football: {
-        title: 'كرة القدم',
-        qs: [
-          { pts: 200, q: 'كم عدد اللاعبين الأساسيين لكل فريق؟', a: '11 لاعباً' },
-          { pts: 200, q: 'بطل كأس العالم 2022؟', a: 'الأرجنتين' },
-          { pts: 400, q: 'الأكثر تتويجاً بدوري أبطال أوروبا؟', a: 'ريال مدريد' },
-          { pts: 400, q: 'الهداف التاريخي لكأس العالم؟', a: 'ميروسلاف كلوزه' },
-          { pts: 600, q: 'سنة تأسيس نادي الهلال السعودي؟', a: '1957' },
-          { pts: 600, q: 'اللاعب الوحيد المتوج بكأس العالم 3 مرات؟', a: 'بيليه' }
-        ]
-      },
-      mw: {
-        title: 'Modern Warfare / Warzone',
-        qs: [
-          { pts: 200, q: 'ما اسم الشخصية الشهيرة بالقناع الجمجمة في MW؟', a: 'Ghost (غوست)' },
-          { pts: 200, q: 'ما اسم أول خريطة باتل رويال في Warzone؟', a: 'Verdansk' },
-          { pts: 400, q: 'ما اسم القائد في MW2 (2009) الذي خان الفريق؟', a: 'الجنرال شيبرد' },
-          { pts: 400, q: 'ما اسم وضع اللعب السريع في خرائط صغيرة؟', a: 'Resurgence' },
-          { pts: 600, q: 'ما اسم الكابتن الأسطوري في سلسلة Modern Warfare؟', a: 'جون برايس (Captain Price)' },
-          { pts: 600, q: 'ما اسم السلاح الذي يُعرف بـ Meta غالباً في الكود؟', a: 'أكثر سلاح توازناً وقوة في التحديث' }
-        ]
-      },
-      fortnite: {
-        title: 'Fortnite',
-        qs: [
-          { pts: 200, q: 'كم عدد اللاعبين في مباراة باتل رويال الكلاسيكية؟', a: '100 لاعب' },
-          { pts: 200, q: 'ما اسم العاصفة التي تصغر مع الوقت؟', a: 'الستورم (Storm)' },
-          { pts: 400, q: 'ما اسم أداة البناء والتكسير الأساسية؟', a: 'البيكاكس (Pickaxe)' },
-          { pts: 400, q: 'ما اسم الجرعة التي تعطي درعاً كاملاً (100 Shield)؟', a: 'Shield Potion / Slurp' },
-          { pts: 600, q: 'ما اسم طور الإبداع وبناء الخرائط؟', a: 'Creative / UEFN' },
-          { pts: 600, q: 'ما هو اسم الحدث الشهير الذي يختم الفصول؟', a: 'Live Event' }
-        ]
-      },
-      rocket: {
-        title: 'Rocket League',
-        qs: [
-          { pts: 200, q: 'كم عدد اللاعبين في الطور الأساسي (3v3)؟', a: '3 ضد 3' },
-          { pts: 200, q: 'ما اسم أشهر سيارة في اللعبة؟', a: 'Octane' },
-          { pts: 400, q: 'ما اسم حركة الطيران بالبوست نحو الكرة؟', a: 'Aerial' },
-          { pts: 400, q: 'ما اسم إعادة تعبئة البوست الكبيرة؟', a: '100 Boost Pad' },
-          { pts: 600, q: 'ما اسم الحركة التي تفجر سيارة الخصم؟', a: 'Demolition (Demo)' },
-          { pts: 600, q: 'ما اسم أعلى رتبة تنافسية في اللعبة؟', a: 'Supersonic Legend (SSL)' }
-        ]
-      },
-      cities: {
-        title: 'مدن وعواصم',
-        qs: [
-          { pts: 200, q: 'عاصمة السعودية؟', a: 'الرياض' },
-          { pts: 200, q: 'مدينة برج إيفل؟', a: 'باريس' },
-          { pts: 400, q: 'عاصمة اليابان؟', a: 'طوكيو' },
-          { pts: 400, q: 'أكبر دولة من حيث المساحة؟', a: 'روسيا' },
-          { pts: 600, q: 'مدينة الضباب؟', a: 'لندن' },
-          { pts: 600, q: 'عاصمة أستراليا؟', a: 'كانبرا' }
-        ]
-      },
-      science: {
-        title: 'علوم ورياضيات',
-        qs: [
-          { pts: 200, q: '12 × 12 ؟', a: '144' },
-          { pts: 200, q: 'غاز التنفس الأساسي؟', a: 'الأكسجين' },
-          { pts: 400, q: 'الكوكب الأحمر؟', a: 'المريخ' },
-          { pts: 400, q: 'مجموع زوايا المثلث؟', a: '180 درجة' },
-          { pts: 600, q: 'رمز الذهب الكيميائي؟', a: 'Au' },
-          { pts: 600, q: 'الجذر التربيعي لـ 225؟', a: '15' }
-        ]
-      }
+      // مسلسلات وأفلام (الصور الجديدة)
+      sopranos: { section: 'series_movies', title: 'The Sopranos', svg: makeCardSvg('#111827', 'S', '#475569'), qs: makePack('The Sopranos', 'توني سوبرانو', 'نيوجيرسي', 'العائلة') },
+      foreign_career: { section: 'series_movies', title: 'مسيرة فنان أجنبي', svg: makeCardSvg('#991b1b', '★', '#eab308'), qs: makePack('مسيرة فنان أجنبي', 'أدوار مبكرة', 'جوائز', 'أفلام') },
+      the_office: { section: 'series_movies', title: 'The Office', svg: makeCardSvg('#334155', 'D', '#0284c7'), qs: makePack('The Office', 'مايكل سكوت', 'دوانت', 'داندر ميفلين') },
+      big_bang: { section: 'series_movies', title: 'Big Bang Theory', svg: makeCardSvg('#2563eb', 'B', '#f59e0b'), qs: makePack('Big Bang Theory', 'شيلدون', 'ليونارد', 'الفيزياء') },
+      the_boys: { section: 'series_movies', title: 'The Boys', svg: makeCardSvg('#0284c7', 'V', '#dc2626'), qs: makePack('The Boys', 'هوملاندر', 'بوتشر', 'السبعة') },
+      friends: { section: 'series_movies', title: 'Friends', svg: makeCardSvg('#475569', 'F', '#eab308'), qs: makePack('Friends', 'سنترال بيرك', 'الشخصيات', 'المواسم') },
+      hotd: { section: 'series_movies', title: 'House of the Dragon', svg: makeCardSvg('#1e1b4b', '🐉', '#dc2626'), qs: makePack('House of the Dragon', 'التنين', 'التارجاريان', 'العرش') },
+      got: { section: 'series_movies', title: 'Game Of Thrones', svg: makeCardSvg('#18181b', '⚔️', '#94a3b8'), qs: makePack('Game Of Thrones', 'ويستروس', 'السيوف', 'البيوت') },
+      prison_break: { section: 'series_movies', title: 'Prison Break', svg: makeCardSvg('#0369a1', 'PB', '#78716c'), qs: makePack('Prison Break', 'مايكل سكوفيلد', 'فوكس ريفر', 'الخطة') },
+      breaking_bad: { section: 'series_movies', title: 'Breaking Bad', svg: makeCardSvg('#eab308', 'Br', '#111827'), qs: makePack('Breaking Bad', 'والتر وايت', 'جيسي', 'ألباكركي') },
+      peaky_blinders: { section: 'series_movies', title: 'Peaky Blinders', svg: makeCardSvg('#1f2937', 'PB', '#d97706'), qs: makePack('Peaky Blinders', 'تومي شيلبي', 'برمنغهام', 'العصابة') },
+      dexter: { section: 'series_movies', title: 'Dexter', svg: makeCardSvg('#f8fafc', '🩸', '#dc2626'), qs: makePack('Dexter', 'ميامي', 'المختبر', 'القواعد') },
+      vikings: { section: 'series_movies', title: 'Vikings', svg: makeCardSvg('#78350f', '🛡️', '#eab308'), qs: makePack('Vikings', 'راغنار', 'كاتيغات', 'الإبحار') },
+      walking_dead: { section: 'series_movies', title: 'The Walking Dead', svg: makeCardSvg('#3f3f46', '🧟', '#b45309'), qs: makePack('The Walking Dead', 'ريك غرايمز', 'النجاة', 'المجموعات') },
+      dark_series: { section: 'series_movies', title: 'Dark', svg: makeCardSvg('#eab308', '33', '#0f172a'), qs: makePack('Dark', 'ويندن', 'الكهف', 'الأجيال') },
+      from_series: { section: 'series_movies', title: 'From', svg: makeCardSvg('#27272a', '?', '#dc2626'), qs: makePack('From', 'البلدة', 'الليل', 'الألغاز') },
+      stranger_things: { section: 'series_movies', title: 'Stranger Things', svg: makeCardSvg('#1d4ed8', '11', '#ef4444'), qs: makePack('Stranger Things', 'هوكينز', 'العالم المقلوب', 'المختبر') },
+      cobra_kai: { section: 'series_movies', title: 'Cobra Kai', svg: makeCardSvg('#111827', '🥋', '#eab308'), qs: makePack('Cobra Kai', 'جوني لورانس', 'دانيال', 'البطولة') },
+      suits: { section: 'series_movies', title: 'Suits', svg: makeCardSvg('#0f172a', '⚖️', '#38bdf8'), qs: makePack('Suits', 'هارفي سبيكتر', 'مايك روس', 'المحاماة') },
+      better_call_saul: { section: 'series_movies', title: 'Better Call Saul', svg: makeCardSvg('#7e22ce', '⚖️', '#facc15'), qs: makePack('Better Call Saul', 'جيمي ماكغيل', 'القضايا', 'المكتب') },
+      invincible: { section: 'series_movies', title: 'Invincible', svg: makeCardSvg('#dc2626', 'I', '#facc15'), qs: makePack('Invincible', 'مارك', 'أومني مان', 'الفضاء') },
+      brooklyn_99: { section: 'series_movies', title: 'Brooklyn 99', svg: makeCardSvg('#1e3a8a', '99', '#0ea5e9'), qs: makePack('Brooklyn 99', 'جيك بيرالتا', 'المركز', 'القضايا') },
+      lotr: { section: 'series_movies', title: 'Lord of the Rings', svg: makeCardSvg('#4b5563', '💍', '#eab308'), qs: makePack('Lord of the Rings', 'غاندالف', 'فرودو', 'الخاتم') },
+      harry_potter: { section: 'series_movies', title: 'Harry Potter', svg: makeCardSvg('#1e1b4b', '⚡', '#f59e0b'), qs: makePack('Harry Potter', 'هوغوورتس', 'المنازل', 'التعاويذ') },
+
+      // كرة القدم (الصور الجديدة)
+      world_cup: { section: 'football', title: 'كأس العالم', svg: makeCardSvg('#ca8a04', '🏆', '#16a34a'), qs: makePack('كأس العالم', 'البطولات', 'النهائيات', 'الهدافون') },
+      world_football: { section: 'football', title: 'كرة قدم عالمية', svg: makeCardSvg('#0284c7', '7/10', '#dc2626'), qs: makePack('كرة قدم عالمية', 'الأساطير', 'الأرقام', 'المباريات') },
+      commentator: { section: 'football', title: 'صوت المعلق', svg: makeCardSvg('#111827', '🎙️', '#22c55e'), qs: makePack('صوت المعلق', 'الإفيهات', 'النهائيات', 'التعليق') },
+      ucl: { section: 'football', title: 'دوري أبطال أوروبا', svg: makeCardSvg('#1e3a8a', 'UCL', '#cbd5e1'), qs: makePack('دوري أبطال أوروبا', 'الأكثر تتويجاً', 'الليالي الأوروبية', 'الهدافون') },
+      who_player: { section: 'football', title: 'من هو اللاعب', svg: makeCardSvg('#0ea5e9', '?', '#f97316'), qs: makePack('من هو اللاعب', 'الاحتفالات', 'الأندية', 'المنتخبات') },
+      player_num: { section: 'football', title: 'رقم اللاعب', svg: makeCardSvg('#1d4ed8', '#', '#facc15'), qs: makePack('رقم اللاعب', 'الأرقام التاريخية', 'القمصان', 'المراكز') },
+      who_scored: { section: 'football', title: 'من سجل الهدف', svg: makeCardSvg('#65a30d', '⚽', '#166534'), qs: makePack('من سجل الهدف', 'اللحظات الحاسمة', 'البطولات', 'الدقائق') },
+      player_name: { section: 'football', title: 'اسم اللاعب', svg: makeCardSvg('#111827', '77', '#dc2626'), qs: makePack('اسم اللاعب', 'الجنسيات', 'الأندية', 'الألقاب') },
+      players_challenge: { section: 'football', title: 'تحدي اللاعبين', svg: makeCardSvg('#15803d', 'VS', '#eab308'), qs: makePack('تحدي اللاعبين', 'المقارنات', 'الأرقام', 'البطولات') },
+      kuwait_league: { section: 'football', title: 'الدوري الكويتي', svg: makeCardSvg('#1d4ed8', '17', '#16a34a'), qs: makePack('الدوري الكويتي', 'الأندية', 'البطولات', 'اللاعبون') },
+      saudi_nt: { section: 'football', title: 'المنتخب السعودي', svg: makeCardSvg('#f8fafc', '9', '#15803d'), qs: makePack('المنتخب السعودي', 'كأس العالم', 'آسيا', 'النجوم') },
+      saudi_league: { section: 'football', title: 'الدوري السعودي', svg: makeCardSvg('#1e3a8a', 'SPL', '#eab308'), qs: makePack('الدوري السعودي', 'الأندية', 'الهدافون', 'الألقاب') },
+      qatar_fb: { section: 'football', title: 'كرة قدم قطرية', svg: makeCardSvg('#881337', '11', '#f8fafc'), qs: makePack('كرة قدم قطرية', 'المنتخب', 'الأندية', 'البطولات') },
+      bahrain_fb: { section: 'football', title: 'كرة قدم بحرينية', svg: makeCardSvg('#dc2626', '13', '#f8fafc'), qs: makePack('كرة قدم بحرينية', 'المنتخب', 'الأندية', 'البطولات') },
+      fb_logos: { section: 'football', title: 'شعارات كروية', svg: makeCardSvg('#1e293b', '🛡️', '#38bdf8'), qs: makePack('شعارات كروية', 'الأندية الكبرى', 'الألوان', 'التأسيس') },
+      uae_fb: { section: 'football', title: 'كرة قدم إماراتية', svg: makeCardSvg('#f8fafc', '10', '#16a34a'), qs: makePack('كرة قدم إماراتية', 'الأندية', 'المنتخب', 'النجوم') },
+      league_name: { section: 'football', title: 'اسم الدوري', svg: makeCardSvg('#312e81', '👑', '#ec4899'), qs: makePack('اسم الدوري', 'الشعارات', 'الفرق', 'الألقاب') },
+      kits: { section: 'football', title: 'أطقم اللاعبين', svg: makeCardSvg('#2563eb', '7', '#eab308'), qs: makePack('أطقم اللاعبين', 'المواسم', 'الألوان', 'الأرقام') },
+      young_players: { section: 'football', title: 'لاعبين صغار', svg: makeCardSvg('#eab308', '10', '#2563eb'), qs: makePack('لاعبين صغار', 'البدايات', 'البطولات', 'الأساطير') },
+      haircut: { section: 'football', title: 'تسريحة لاعب', svg: makeCardSvg('#dc2626', '8', '#111827'), qs: makePack('تسريحة لاعب', 'المونديال', 'الترندات', 'النجوم') },
+      ai_fb: { section: 'football', title: 'Ai كروية', svg: makeCardSvg('#f8fafc', 'AI', '#0ea5e9'), qs: makePack('Ai كروية', 'تخمين اللاعب', 'التفاصيل', 'الأرقام') },
+      fb_order: { section: 'football', title: 'ترتيب كروي', svg: makeCardSvg('#0f172a', '1-4', '#22c55e'), qs: makePack('ترتيب كروي', 'الهدافون', 'السنوات', 'الألقاب') },
+
+      // ألعاب (الصور الجديدة)
+      games_clips: { section: 'games', title: 'مقاطع Games', svg: makeCardSvg('#334155', '▶', '#f97316'), qs: makePack('مقاطع Games', 'اللقطات', 'الألعاب', 'البطولات') },
+      video_games: { section: 'games', title: 'Video Games', svg: makeCardSvg('#1e293b', '🎮', '#06b6d4'), qs: makePack('Video Games', 'الكنترولر', 'المنصات', 'الألعاب') },
+      game_poster: { section: 'games', title: 'بوستر لعبة', svg: makeCardSvg('#dc2626', 'GTA', '#22c55e'), qs: makePack('بوستر لعبة', 'الأغلفة', 'الشخصيات', 'الإصدارات') },
+      no_word_games: { section: 'games', title: 'ولا كلمة Games', svg: makeCardSvg('#b91c1c', 'M', '#f8fafc'), qs: makePack('ولا كلمة Games', 'التمثيل', 'الرموز', 'الشخصيات') },
+      cod: { section: 'games', title: 'Call of Duty', svg: makeCardSvg('#3f6212', 'COD', '#111827'), qs: makePack('Call of Duty', 'الأطوار', 'الخرائط', 'الشخصيات') },
+      game_outfit: { section: 'games', title: 'طقم لعبة', svg: makeCardSvg('#f8fafc', '⚔️', '#dc2626'), qs: makePack('طقم لعبة', 'الأزياء', 'الأسلحة', 'الشخصيات') },
+      elden_ring: { section: 'games', title: 'Elden Ring', svg: makeCardSvg('#7f1d1d', 'ER', '#eab308'), qs: makePack('Elden Ring', 'الزعماء', 'الخريطة', 'الأسلحة') },
+      red_dead: { section: 'games', title: 'Red Dead', svg: makeCardSvg('#78350f', 'RDR', '#111827'), qs: makePack('Red Dead', 'آرثر مورغان', 'الغرب', 'المهمات') },
+      resident_evil: { section: 'games', title: 'Resident Evil', svg: makeCardSvg('#1e293b', 'RE', '#dc2626'), qs: makePack('Resident Evil', 'الشخصيات', 'الأجزاء', 'الألغاز') },
+      fortnite: { section: 'games', title: 'Fortnite', svg: makeCardSvg('#15803d', '🦙', '#a855f7'), qs: makePack('Fortnite', 'الباتل رويال', 'الأسلحة', 'الفصول') },
+      valorant: { section: 'games', title: 'Valorant', svg: makeCardSvg('#dc2626', 'VAL', '#0ea5e9'), qs: makePack('Valorant', 'العملاء', 'القدرات', 'الخرائط') },
+      lol: { section: 'games', title: 'League of Legends', svg: makeCardSvg('#1e3a8a', 'LoL', '#eab308'), qs: makePack('League of Legends', 'الأبطال', 'المسارات', 'البطولات') },
+
+      // عام / إسلامي / دول / حروف / فن خليجي / فن أجنبي
+      grammar: { section: 'general', title: 'نحو وإعراب', svg: makeCardSvg('#0284c7', 'ن', '#ef4444'), qs: makePack('نحو وإعراب', 'المبتدأ والخبر', 'كان وأخواتها', 'الفاعل') },
+      literature: { section: 'general', title: 'لغة وأدب', svg: makeCardSvg('#0369a1', 'أ', '#f59e0b'), qs: makePack('لغة وأدب', 'المعلقات', 'البلاغة', 'الجاحظ') },
+      history: { section: 'general', title: 'تاريخ', svg: makeCardSvg('#0f766e', '🏛️', '#eab308'), qs: makePack('تاريخ', 'الأهرامات', 'الحضارات', 'الفتوحات') },
+      tech: { section: 'general', title: 'تكنولوجيا', svg: makeCardSvg('#334155', '💻', '#38bdf8'), qs: makePack('تكنولوجيا', 'المعالجات', 'الشبكات', 'البرمجة') },
+      cars: { section: 'general', title: 'سيارات', svg: makeCardSvg('#111827', '🚗', '#facc15'), qs: makePack('سيارات', 'المحركات', 'الدرفت', 'الشركات') },
+      falcons: { section: 'general', title: 'Falcons', svg: makeCardSvg('#16a34a', '🦅', '#111827'), qs: makePack('Falcons', 'إيسبورتس', 'بطولات', 'ألعاب') },
+      quran: { section: 'islamic', title: 'القرآن', svg: makeCardSvg('#15803d', '📖', '#eab308'), qs: makePack('القرآن', 'السور', 'الآيات', 'المكي والمدني') },
+      seerah: { section: 'islamic', title: 'السيرة النبوية', svg: makeCardSvg('#166534', '🕋', '#22c55e'), qs: makePack('السيرة النبوية', 'الهجرة', 'الغزوات', 'المدينة') },
+      countries_capitals: { section: 'countries', title: 'دول وعواصم', svg: makeCardSvg('#0284c7', '🌍', '#22c55e'), qs: makePack('دول وعواصم', 'عواصم عربية', 'عواصم عالمية', 'قارات') },
+      flags: { section: 'countries', title: 'أعلام', svg: makeCardSvg('#1d4ed8', '🏳️', '#dc2626'), qs: makePack('أعلام', 'ألوان', 'رموز', 'دول') },
+      letters_main: { section: 'letters', title: 'حروف', svg: makeCardSvg('#f97316', 'س', '#0284c7'), qs: makePack('حروف', 'حروف الربط', 'تخمين الكلمة', 'الحرف الأوسط') },
+      gulf_art_main: { section: 'gulf_art', title: 'فن خليجي', svg: makeCardSvg('#7e22ce', '🎭', '#eab308'), qs: makePack('فن خليجي', 'الدراما الخليجية', 'الكوميديا', 'المسرح') },
+      foreign_art_main: { section: 'foreign_art', title: 'فن أجنبي', svg: makeCardSvg('#1e293b', '🎬', '#f97316'), qs: makePack('فن أجنبي', 'هوليوود', 'أدوار', 'مخرجون') }
     };
 
     const TD_TRUTHS = [
@@ -487,6 +474,7 @@
     ];
     const BK_WORDS = ['المطعم','الملعب','المدرسة','الطيارة','السينما','البحر','المستشفى','السوق','المسبح','البر'];
 
+    let activeSjSection = 'all';
     let state = {
       roomCode: '',
       me: null,
@@ -496,7 +484,7 @@
       statusMsg: 'بانتظار المضيف سوف يختار اللعبة والأدوار',
       team1Name: 'الفريق الأزرق',
       team2Name: 'الفريق الأحمر',
-      sjSelectedCats: ['stranger_things', 'breaking_bad', 'football', 'mw', 'fortnite', 'rocket'],
+      sjSelectedCats: ['breaking_bad', 'stranger_things', 'world_cup', 'fortnite', 'call_of_duty', 'valorant'],
       sjScores: [0, 0],
       sjUsed: [],
       cnWords: [],
@@ -525,13 +513,13 @@
 
     function saveRoom() {
       if (!state.roomCode) return;
-      try { localStorage.setItem('wanasah_v5_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
-      if (channel) try { channel.postMessage({ type: 'SYNC_V5', roomCode: state.roomCode, data: state }); } catch (e) {}
+      try { localStorage.setItem('wanasah_v6_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
+      if (channel) try { channel.postMessage({ type: 'SYNC_V6', roomCode: state.roomCode, data: state }); } catch (e) {}
     }
 
     if (channel) {
       channel.onmessage = (e) => {
-        if (e.data && e.data.type === 'SYNC_V5' && state.me && e.data.roomCode === state.roomCode) {
+        if (e.data && e.data.type === 'SYNC_V6' && state.me && e.data.roomCode === state.roomCode) {
           const d = e.data.data;
           const myId = state.me.id;
           state = { ...d, me: d.players.find(p => p.id === myId) || state.me };
@@ -559,7 +547,7 @@
       const code = (document.getElementById('joinRoomCode').value || '').trim().toUpperCase();
       if (!code) return toast('أدخل رمز الغرفة!');
       let ex = null;
-      try { ex = JSON.parse(localStorage.getItem('wanasah_v5_' + code) || 'null'); } catch (e) {}
+      try { ex = JSON.parse(localStorage.getItem('wanasah_v6_' + code) || 'null'); } catch (e) {}
       state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'blue', role: 'guesser' };
       if (ex) {
         state = { ...ex, me: state.me, players: [...ex.players, state.me] };
@@ -612,9 +600,21 @@
 
     function renderSjPicker() {
       document.getElementById('sjSelectedCount').textContent = `المختار: ${state.sjSelectedCats.length} / 6`;
-      document.getElementById('sjPickerGrid').innerHTML = Object.entries(SJ_LIBRARY).map(([key, item]) => {
+      document.getElementById('sjSectionFilters').innerHTML = Object.entries(SJ_SECTIONS).map(([k, label]) => `
+        <button type="button" onclick="activeSjSection='${k}';renderSjPicker();"
+          class="px-3 py-1.5 rounded-full text-xs font-black cursor-pointer transition ${activeSjSection === k ? 'bg-orange-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${label}</button>
+      `).join('');
+
+      const entries = Object.entries(SJ_LIBRARY).filter(([, v]) => activeSjSection === 'all' || v.section === activeSjSection);
+      document.getElementById('sjPickerGrid').innerHTML = entries.map(([key, item]) => {
         const active = state.sjSelectedCats.includes(key);
-        return `<button type="button" onclick="toggleSjCat('${key}')" class="p-3 rounded-xl border text-xs font-black cursor-pointer transition ${active ? 'border-cyan-400 bg-cyan-950/70 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-300'}">${item.title}</button>`;
+        return `
+          <button type="button" onclick="toggleSjCat('${key}')"
+            class="rounded-2xl overflow-hidden border-2 text-center cursor-pointer transition flex flex-col ${active ? 'border-orange-400 ring-2 ring-orange-400/60 scale-[1.02]' : 'border-slate-700 hover:border-slate-500'}">
+            <div class="cat-art">${item.svg}</div>
+            <div class="bg-orange-500 text-white font-black text-xs py-2 px-1 truncate">${item.title}</div>
+          </button>
+        `;
       }).join('');
     }
 
@@ -647,9 +647,7 @@
       toast('تم تعيين قائد الهنتات بنجاح!');
     }
 
-    function becomeSpymaster() {
-      assignSpymaster(state.me.id, state.me.team);
-    }
+    function becomeSpymaster() { assignSpymaster(state.me.id, state.me.team); }
 
     function hostStartSelectedGame() {
       if (state.selectedGame === 'sienjeem' && state.sjSelectedCats.length === 0) {
@@ -771,10 +769,7 @@
       renderCodenames();
     }
 
-    function cnToggleReveal() {
-      state.cnAdminReveal = !state.cnAdminReveal;
-      renderCodenames();
-    }
+    function cnToggleReveal() { state.cnAdminReveal = !state.cnAdminReveal; renderCodenames(); }
 
     function renderCodenames() {
       const bLeft = state.cnWords.filter(c => !c.revealed && c.role === 'blue').length;
@@ -786,7 +781,6 @@
 
       const spies = state.players.filter(p => p.role === 'spymaster').map(p => `${p.name} (${p.team === 'blue' ? state.team1Name : state.team2Name})`);
       document.getElementById('cnSpyNames').textContent = spies.length ? `قادة الهنتات: ${spies.join(' | ')}` : 'لا يوجد قائد هنتات معيّن بعد';
-
       document.getElementById('cnCurrentHintDisplay').textContent = state.cnHint
         ? `«${state.cnHint.word}» — (${state.cnHint.num}) من القائد ${state.cnHint.by}`
         : 'لا يوجد هنت بعد — القائد يكتب هنت ورقم';
@@ -816,13 +810,14 @@
       document.getElementById('sjCategoriesBoard').innerHTML = cats.map((key) => {
         const cat = SJ_LIBRARY[key];
         if (!cat) return '';
-        return `<div class="glass rounded-2xl p-4">
-          <h3 class="text-center font-black text-cyan-300 mb-3 text-base">${cat.title}</h3>
-          <div class="grid grid-cols-2 gap-2">
+        return `<div class="glass rounded-2xl overflow-hidden border border-orange-500/40">
+          <div class="cat-art">${cat.svg}</div>
+          <div class="bg-orange-500 text-white text-center font-black py-2 text-sm">${cat.title}</div>
+          <div class="p-3 grid grid-cols-2 gap-2">
             ${cat.qs.map((item, qi) => {
               const id = `${key}_${qi}`;
               const used = state.sjUsed.includes(id);
-              return `<button type="button" onclick="openSjQ('${id}', '${key}', ${qi})" ${used ? 'disabled' : ''} class="py-3 rounded-xl font-black text-lg cursor-pointer transition ${used ? 'bg-slate-800 text-slate-600' : 'bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-white'}">${item.pts}</button>`;
+              return `<button type="button" onclick="openSjQ('${id}', '${key}', ${qi})" ${used ? 'disabled' : ''} class="py-2.5 rounded-xl font-black text-base cursor-pointer transition ${used ? 'bg-slate-800 text-slate-600' : 'bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-white'}">${item.pts}</button>`;
             }).join('')}
           </div>
         </div>`;
@@ -849,11 +844,7 @@
       renderSienJeem();
     }
 
-    function sjAddScore(teamNum, pts) {
-      state.sjScores[teamNum - 1] += pts;
-      saveRoom();
-      renderSienJeem();
-    }
+    function sjAddScore(teamNum, pts) { state.sjScores[teamNum - 1] += pts; saveRoom(); renderSienJeem(); }
 
     // برز كرز
     function bkNewRound(skipSave = false) {
@@ -881,12 +872,7 @@
       const arr = type === 'truth' ? TD_TRUTHS : TD_DARES;
       document.getElementById('tdText').textContent = arr[Math.floor(Math.random() * arr.length)];
     }
-    function tdNextTurn() {
-      state.tdIndex++;
-      document.getElementById('tdText').textContent = 'اختر «صراحة» أو «تحدي»!';
-      saveRoom();
-      renderTD();
-    }
+    function tdNextTurn() { state.tdIndex++; document.getElementById('tdText').textContent = 'اختر «صراحة» أو «تحدي»!'; saveRoom(); renderTD(); }
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
