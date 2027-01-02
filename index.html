@@ -16,7 +16,7 @@
       min-height: 100vh;
     }
     .glass {
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.84);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.18);
     }
@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <!-- 1. شاشة الدخول (Entry) -->
+  <!-- 1. شاشة الدخول -->
   <div id="entryScreen" class="max-w-4xl mx-auto mt-6 md:mt-14">
     <div class="text-center mb-8">
       <div class="inline-flex items-center gap-2 neon-badge px-5 py-2 rounded-full text-sm font-extrabold text-cyan-200 mb-4">
@@ -77,7 +77,7 @@
       <h1 class="text-4xl md:text-6xl font-black bg-gradient-to-l from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-3">
         منصة الوناسة والطفش
       </h1>
-      <p class="text-slate-300 text-base md:text-lg">كود نيمز • سين جيم • لعبة برز كرز • صراحة أو تحدي للأخويا</p>
+      <p class="text-slate-300 text-base md:text-lg">كود نيمز بقائد بشري • سين جيم حتى 6 فئات • برز كرز • صراحة أو تحدي</p>
     </div>
 
     <div class="glass rounded-3xl p-6 md:p-8 shadow-2xl">
@@ -91,7 +91,7 @@
         <div class="bg-slate-900/70 border border-purple-500/40 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <h2 class="text-xl font-black text-purple-300 mb-2">🚀 إنشاء غرفة (مضيف)</h2>
-            <p class="text-slate-400 text-sm mb-4">أنشئ غرفة، اختر اللعبة، وسمّ الفرق ثم ابدأ اللعب.</p>
+            <p class="text-slate-400 text-sm mb-4">أنشئ غرفة، اختر اللعبة وفئات سين جيم (حتى 6 فئات)، وسمّ الفرق.</p>
             <input id="createRoomCode" type="text" placeholder="رمز الغرفة (اختياري)"
               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm mb-3 uppercase" />
           </div>
@@ -125,31 +125,31 @@
       </div>
     </header>
 
-    <!-- عرض الضيف (بانتظار المضيف) -->
+    <!-- عرض الضيف -->
     <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-10 text-center max-w-2xl mx-auto mt-10">
       <div class="text-5xl mb-4 animate-pulse">⏳</div>
       <h2 id="guestWaitTitle" class="text-2xl md:text-3xl font-black text-cyan-300 mb-3">بانتظار المضيف سوف يختار اللعبة والأدوار</h2>
       <p class="text-slate-400 text-sm mb-6">خلك في الصفحة، أول ما يضغط المضيف «بدء اللعبة» راح يدخلك تلقائياً على اللعبة!</p>
-      <div id="guestTeamPick" class="flex justify-center gap-3 flex-wrap">
-        <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔵 انضم للفريق الأزرق</button>
-        <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔴 انضم للفريق الأحمر</button>
+      <div class="flex justify-center gap-3 flex-wrap">
+        <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔵 انضم للفريق الأول</button>
+        <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔴 انضم للفريق الثاني</button>
       </div>
     </div>
 
-    <!-- عرض المضيف (اختيار اللعبة والفرق والبدء) -->
+    <!-- عرض المضيف -->
     <div id="hostSetupBox" class="hidden-el space-y-5">
       <div class="glass rounded-3xl p-6">
-        <h2 class="text-xl font-black text-white mb-4">1️⃣ اختر اللعبة التي تريد بدءها</h2>
+        <h2 class="text-xl font-black text-white mb-4">1️⃣ اختر اللعبة</h2>
         <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
           <button type="button" onclick="selectGame('codenames')" id="gcard-codenames" class="game-card p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-950/50 text-right cursor-pointer">
             <div class="text-2xl mb-1">🕵️</div>
             <div class="font-black text-white">كود نيمز</div>
-            <div class="text-xs text-slate-300">فرق + ورق أسود + AI</div>
+            <div class="text-xs text-slate-300">قائد هنتات بشري + ورق أسود</div>
           </button>
           <button type="button" onclick="selectGame('sienjeem')" id="gcard-sienjeem" class="game-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 text-right cursor-pointer">
             <div class="text-2xl mb-1">🧠</div>
             <div class="font-black text-white">سين جيم</div>
-            <div class="text-xs text-slate-300">فئات كثيرة 200/400/600</div>
+            <div class="text-xs text-slate-300">اختر حتى 6 فئات (200/400/600)</div>
           </button>
           <button type="button" onclick="selectGame('barzkarz')" id="gcard-barzkarz" class="game-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 text-right cursor-pointer">
             <div class="text-2xl mb-1">🎭</div>
@@ -164,22 +164,29 @@
         </div>
       </div>
 
+      <!-- اختيار فئات سين جيم (الحد الأقصى 6 فئات) -->
+      <div id="sjCategoryPickerBox" class="glass rounded-3xl p-6 hidden-el">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xl font-black text-cyan-300">🎯 اختر فئات سين جيم (الحد المسموح: 6 فئات)</h2>
+          <span id="sjSelectedCount" class="bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 px-3 py-1 rounded-full text-xs font-black">المختار: 0 / 6</span>
+        </div>
+        <div id="sjPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </div>
+
       <div class="grid md:grid-cols-2 gap-4">
-        <!-- تسمية الفرق -->
         <div class="glass rounded-3xl p-6">
           <h2 class="text-lg font-black text-white mb-3">2️⃣ أسماء الفرق</h2>
-          <label class="block text-xs text-blue-300 font-bold mb-1">اسم الفريق الأول (الأزرق)</label>
+          <label class="block text-xs text-blue-300 font-bold mb-1">اسم الفريق الأول</label>
           <input id="team1NameInput" type="text" value="الفريق الأزرق" oninput="updateTeamNames()"
             class="w-full bg-slate-900 border border-blue-500/40 rounded-xl px-3.5 py-2.5 text-white text-sm mb-3 outline-none" />
-          <label class="block text-xs text-rose-300 font-bold mb-1">اسم الفريق الثاني (الأحمر)</label>
+          <label class="block text-xs text-rose-300 font-bold mb-1">اسم الفريق الثاني</label>
           <input id="team2NameInput" type="text" value="الفريق الأحمر" oninput="updateTeamNames()"
             class="w-full bg-slate-900 border border-rose-500/40 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none" />
         </div>
 
-        <!-- اللاعبين -->
         <div class="glass rounded-3xl p-6">
-          <h2 class="text-lg font-black text-white mb-3">3️⃣ اللاعبين في الغرفة</h2>
-          <div id="lobbyPlayersList" class="space-y-2 max-h-40 overflow-y-auto"></div>
+          <h2 class="text-lg font-black text-white mb-3">3️⃣ اللاعبين وقادة الهنتات</h2>
+          <div id="lobbyPlayersList" class="space-y-2 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -192,7 +199,7 @@
     </div>
   </div>
 
-  <!-- 3. شاشة اللعب الفعلية (Active Game Screen) -->
+  <!-- 3. شاشة اللعب الفعلية -->
   <div id="gameScreen" class="max-w-7xl mx-auto hidden-el">
     <header class="glass rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
@@ -205,7 +212,7 @@
       </div>
     </header>
 
-    <!-- ===== لعبة كود نيمز ===== -->
+    <!-- كود نيمز -->
     <div id="view-codenames" class="hidden-el glass rounded-3xl p-4 md:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex flex-wrap items-center gap-2">
@@ -214,25 +221,34 @@
           <span id="cnRedLeftBadge" class="bg-rose-950 border border-rose-500/40 px-3 py-1.5 rounded-full text-xs font-bold"></span>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">روح الأزرق 🔵</button>
-          <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">روح الأحمر 🔴</button>
+          <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">الفريق الأول 🔵</button>
+          <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">الفريق الثاني 🔴</button>
+          <button type="button" onclick="becomeSpymaster()" class="bg-purple-600 hover:bg-purple-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🕵️ صِر قائد الهنتات</button>
           <button type="button" onclick="cnEndTurn()" class="bg-amber-600 hover:bg-amber-500 px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">⏭️ إنهاء الدور</button>
           <button type="button" id="cnAdminRevealBtn" onclick="cnToggleReveal()" class="admin-glow px-3 py-2 rounded-xl text-xs font-bold hidden-el cursor-pointer">👁️ كشف الألوان</button>
         </div>
       </div>
 
-      <div class="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="text-xs text-cyan-400 font-bold">تلميح الذكاء الاصطناعي</div>
-          <div id="cnHintText" class="text-base md:text-lg font-black text-white">اضغط «هنت AI» ليظهر لك تلميح ذكي غير مباشر!</div>
+      <!-- إرسال هنت من القائد البشري -->
+      <div class="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 mb-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-cyan-400 font-bold">الهنت الحالي</div>
+            <div id="cnCurrentHintDisplay" class="text-lg font-black text-white">لا يوجد هنت بعد — القائد يكتب هنت ورقم</div>
+          </div>
+          <div id="cnSpyNames" class="text-xs text-amber-300 font-bold"></div>
         </div>
-        <button type="button" onclick="cnGenerateHint()" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer">🤖 هنت AI</button>
+        <div class="flex flex-wrap gap-2">
+          <input id="cnHintWordInput" type="text" placeholder="اكتب الهنت (كلمة واحدة)..." class="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          <input id="cnHintNumInput" type="number" min="1" max="9" value="2" class="w-20 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none text-center" />
+          <button type="button" onclick="sendHumanHint()" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2 rounded-xl text-sm font-extrabold cursor-pointer">إرسال الهنت</button>
+        </div>
       </div>
 
       <div id="codenamesGrid" class="grid grid-cols-5 gap-2 md:gap-3"></div>
     </div>
 
-    <!-- ===== لعبة سين جيم ===== -->
+    <!-- سين جيم -->
     <div id="view-sienjeem" class="hidden-el space-y-5">
       <div class="grid grid-cols-2 gap-4">
         <div class="glass rounded-2xl p-4 text-center border-blue-500/50">
@@ -253,10 +269,8 @@
         </div>
       </div>
 
-      <!-- فئات سين جيم -->
       <div id="sjCategoriesBoard" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- نافذة السؤال -->
       <div id="sjQuestionModal" class="fixed inset-0 z-50 hidden-el bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass border-cyan-400/60 border-2 rounded-3xl p-6 md:p-8 max-w-xl w-full text-center">
           <div id="sjModalMeta" class="text-xs font-bold text-cyan-300 mb-2"></div>
@@ -272,10 +286,10 @@
       </div>
     </div>
 
-    <!-- ===== لعبة برز كرز ===== -->
+    <!-- لعبة برز كرز -->
     <div id="view-barzkarz" class="hidden-el glass rounded-3xl p-6 max-w-2xl mx-auto text-center">
       <h2 class="text-3xl font-black text-purple-300 mb-2">🎭 لعبة برز كرز</h2>
-      <p class="text-slate-400 text-sm mb-6">كل لاعب يشوف دوره في جهازه باسمه فقط (بدون تمرير الجوال!). واحد بس يكون «برز كرز» وبرا السالفة.</p>
+      <p class="text-slate-400 text-sm mb-6">كل لاعب يشوف دوره في جهازه باسمه فقط.</p>
       <div class="bg-slate-900/90 border border-purple-500/40 rounded-2xl p-6 mb-5">
         <div class="text-xs text-slate-400 mb-1">بطاقتك الخاصة يا <span id="bkMyName" class="text-cyan-300 font-bold"></span>:</div>
         <div id="bkMyRoleBox" class="text-2xl font-black text-white min-h-[70px] flex items-center justify-center">اضغط الزر لإظهار دورك السري</div>
@@ -286,10 +300,9 @@
       </div>
     </div>
 
-    <!-- ===== صراحة أو تحدي (خاصة بالأخويا) ===== -->
+    <!-- صراحة أو تحدي -->
     <div id="view-truthdare" class="hidden-el glass rounded-3xl p-6 max-w-2xl mx-auto text-center">
       <h2 class="text-3xl font-black text-rose-400 mb-2">🔥 صراحة أو تحدي (الأخويا)</h2>
-      <p class="text-slate-400 text-sm mb-5">الدور على اللاعب التالي — يختار صراحة أو تحدي!</p>
       <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 mb-4">
         <div class="text-xs text-amber-300 font-bold">الدور الحالي على:</div>
         <div id="tdTurnPlayer" class="text-3xl font-black text-white mt-1">-</div>
@@ -307,9 +320,8 @@
 
   <script>
     let channel = null;
-    try { channel = new BroadcastChannel('wanasah_v4_sync'); } catch (e) {}
+    try { channel = new BroadcastChannel('wanasah_v5_sync'); } catch (e) {}
 
-    // بنك كلمات كود نيمز
     const CN_WORDS = [
       'ثمن','بلورة','صامولة','لحن','شعرة','شاهد','خطاب','صيف','عصير','دقيقة',
       'صحيفة','مانجو','قرض','زيت','بصمة','فول','كبير','جواب','عطر','كابوس',
@@ -318,92 +330,143 @@
       'بيت','ذهب','خريطة','صقر','شمس','برجر','سماعة','قطار','كرة','صاروخ',
       'موجة','بركان','غابة','سيف','تاج','مرآة','سفينة','ثلج','جسر','خيمة'
     ];
-    const CN_HINTS = {
-      'ثمن':'توازن','بلورة':'شفافية','صامولة':'ورشة','لحن':'تردد','شعرة':'حافة',
-      'شاهد':'ذاكرة','خطاب':'منبر','صيف':'سراب','عصير':'موسم','دقيقة':'عدّاد',
-      'صحيفة':'أمس','مانجو':'استواء','قرض':'التزام','زيت':'انسياب','بصمة':'هوية',
-      'فول':'باكر','كبير':'اتساع','جواب':'ارتداد','عطر':'أثر','كابوس':'فزع',
-      'غناء':'صدى','رقبة':'محور','حصن':'حماية','إجابة':'مفتاح','عام':'دوران',
-      'قهوة':'تركيز','سيارة':'مسار','مدرسة':'جرس','قمر':'انعكاس','بحر':'مدّ',
-      'كمبيوتر':'منطق','ملعب':'مدرج','أسد':'هيبة','ساعة':'نبض','طيارة':'ارتفاع',
-      'كتاب':'غلاف','مفتاح':'سر','جوال':'نبضة','نجمة':'بوصلة','مطر':'إيقاع',
-      'بيت':'مأوى','ذهب':'ثقل','خريطة':'تيه','صقر':'حدّة','شمس':'وهج',
-      'برجر':'طبقات','سماعة':'عزل','قطار':'تتابع','كرة':'دوران','صاروخ':'انفلات',
-      'موجة':'اندفاع','بركان':'غليان','غابة':'تشابك','سيف':'فصل','تاج':'ذروة',
-      'مرآة':'ازدواج','سفينة':'طفو','ثلج':'سكون','جسر':'ربط','خيمة':'مؤقت'
-    };
 
-    // فئات سين جيم (كل فئة: سؤالين 200، سؤالين 400، سؤالين 600)
-    const SJ_CATEGORIES = [
-      {
-        name: 'مسلسلات عربية',
+    // مكتبة فئات سين جيم (كل فئة: 2x200, 2x400, 2x600)
+    const SJ_LIBRARY = {
+      stranger_things: {
+        title: 'Stranger Things',
         qs: [
-          { pts: 200, q: 'ما اسم المسلسل الكوميدي السعودي الأشهر لناصر القصبي وعبدالله السدحان؟', a: 'طاش ما طاش' },
-          { pts: 200, q: 'في مسلسل باب الحارة، ما اسم حارة المسلسل الشهيرة؟', a: 'حارة الضبع' },
-          { pts: 400, q: 'ما اسم مسلسل أحمد مكي الكوميدي الذي تدور أحداثه في المزاريطة؟', a: 'الكبير أوي' },
-          { pts: 400, q: 'ما اسم المسلسل المصري الذي قام ببطولته محمد رمضان بشخصية رفاعي الدسوقي؟', a: 'الأسطورة' },
-          { pts: 600, q: 'في مسلسل الزير سالم، من الذي قام بدور الزير سالم؟', a: 'سلوم حداد' },
-          { pts: 600, q: 'ما اسم المسلسل الكويتي الشهير الذي يضم شخصية "قحطة" و"حسينوه"؟', a: 'درب الزلق' }
+          { pts: 200, q: 'ما اسم البعد الموازي المظلم في Stranger Things؟', a: 'العالم المقلوب (Upside Down)' },
+          { pts: 200, q: 'ما هو الرقم الموشوم على معصم إلفن؟', a: '011' },
+          { pts: 400, q: 'ما اسم لعبة الطاولة التي يلعبها الأطفال في بداية المسلسل؟', a: 'Dungeons & Dragons' },
+          { pts: 400, q: 'ما اسم المختبر الحكومي المسؤول عن التجارب في هوكينز؟', a: 'مختبر هوكينز الوطني' },
+          { pts: 600, q: 'ما هو الاسم الحقيقي لشرير الموسم الرابع؟', a: 'هنري كريل (Vecna)' },
+          { pts: 600, q: 'ما اسم الأغنية التي أنقذت ماكس في الموسم الرابع؟', a: 'Running Up That Hill' }
         ]
       },
-      {
-        name: 'مسلسلات إنجليزية',
+      breaking_bad: {
+        title: 'Breaking Bad',
         qs: [
-          { pts: 200, q: 'ما اسم أستاذ الكيمياء في مسلسل Breaking Bad؟', a: 'والتر وايت (Walter White)' },
-          { pts: 200, q: 'في مسلسل Friends، ما اسم المقهى الذي يجتمعون فيه دائماً؟', a: 'Central Perk' },
-          { pts: 400, q: 'في مسلسل Game of Thrones، ما اسم العرش الذي يتصارعون عليه؟', a: 'العرش الحديدي (Iron Throne)' },
-          { pts: 400, q: 'في مسلسل Stranger Things، ما اسم البلدة التي تدور فيها الأحداث؟', a: 'Hawkins (هوكينز)' },
-          { pts: 600, q: 'ما اسم المدينة التي تدور فيها أحداث مسلسل Peaky Blinders؟', a: 'برمنغهام (Birmingham)' },
-          { pts: 600, q: 'ما اسم الشرير الرئيسي في مسلسل Sherlock (نسخة BBC)؟', a: 'جيم موريارتي (Moriarty)' }
+          { pts: 200, q: 'ما اسم شريك والتر وايت في الطبخ؟', a: 'جيسي بينكمان' },
+          { pts: 200, q: 'ما هو اللقب الذي اشتهر به والتر وايت؟', a: 'هايزنبرغ (Heisenberg)' },
+          { pts: 400, q: 'ما اسم سلسلة مطاعم الدجاج الشهيرة في المسلسل؟', a: 'Los Pollos Hermanos' },
+          { pts: 400, q: 'ما اسم المحامي المحتال في المسلسل؟', a: 'سول غودمان (Saul Goodman)' },
+          { pts: 600, q: 'ما اسم المادة الكيميائية التي كان والتر يسرقها من المصنع؟', a: 'ميثيل أمين (Methylamine)' },
+          { pts: 600, q: 'في أي مدينة تدور أحداث المسلسل؟', a: 'ألباكركي (نيو مكسيكو)' }
         ]
       },
-      {
-        name: 'مسلسلات تركية',
+      got: {
+        title: 'Game of Thrones',
         qs: [
-          { pts: 200, q: 'ما اسم البطل الرئيسي في مسلسل قيامة أرطغرل؟', a: 'أرطغرل بن سليمان شاه' },
-          { pts: 200, q: 'ما اسم المسلسل التركي الشهير الذي يدور حول الأخوين كوزاي وجوناي؟', a: 'عودة مهند (Kuzey Güney)' },
-          { pts: 400, q: 'ما اسم البطل الرئيسي في مسلسل وادي الذئاب؟', a: 'مراد علمدار (بولات)' },
-          { pts: 400, q: 'في مسلسل الحفرة (Çukur)، ما اسم العائلة التي تحكم الحي؟', a: 'عائلة كوشوفالي' },
-          { pts: 600, q: 'ما اسم البطل في مسلسل إيزيل (Ezel) قبل تغيير وجهه وهويته؟', a: 'عمر أوتشار' },
-          { pts: 600, q: 'ما اسم الابن الذي أسس الدولة العثمانية في المسلسل المكمل لأرطغرل؟', a: 'عثمان بن أرطغرل' }
+          { pts: 200, q: 'ما هو شعار عائلة ستارك؟', a: 'الذئب الرهيب (Winter is Coming)' },
+          { pts: 200, q: 'من هي أم التنانين؟', a: 'دينيريس تارغاريان' },
+          { pts: 400, q: 'ما اسم السيف المصنوع من الفولاذ الفاليري لدى جون سنو؟', a: 'Longclaw (مخلب طويل)' },
+          { pts: 400, q: 'من الذي قتل الملك المجنون إيريس؟', a: 'جيمي لانستر' },
+          { pts: 600, q: 'ما اسم مدينة المرتزقة التي انضمت إليها آريا؟', a: 'برافوس (Braavos)' },
+          { pts: 600, q: 'من الذي أصبح ملكاً على ويستروس في النهاية؟', a: 'بران ستارك' }
         ]
       },
-      {
-        name: 'كرة القدم',
+      dark: {
+        title: 'مسلسل Dark',
         qs: [
-          { pts: 200, q: 'كم عدد اللاعبين الأساسيين لكل فريق داخل الملعب؟', a: '11 لاعباً' },
-          { pts: 200, q: 'أي دولة فازت بكأس العالم 2022 في قطر؟', a: 'الأرجنتين' },
-          { pts: 400, q: 'ما هو أكثر نادي تحقيقاً لدوري أبطال أوروبا؟', a: 'ريال مدريد' },
-          { pts: 400, q: 'من هو الهداف التاريخي لكأس العالم؟', a: 'ميروسلاف كلوزه (16 هدفاً)' },
-          { pts: 600, q: 'في أي عام تأسس نادي الهلال السعودي؟', a: '1957' },
-          { pts: 600, q: 'من هو اللاعب الوحيد الذي فاز بكأس العالم 3 مرات؟', a: 'بيليه (Pelé)' }
+          { pts: 200, q: 'ما اسم البلدة التي تدور فيها أحداث المسلسل؟', a: 'ويندن (Winden)' },
+          { pts: 200, q: 'ما هي الدورة الزمنية الأساسية في المسلسل؟', a: 'كل 33 سنة' },
+          { pts: 400, q: 'ما اسم الكهف الذي يربط الأزمنة؟', a: 'كهف ويندن' },
+          { pts: 400, q: 'من هو زعيم منظمة سيكوس (Sic Mundus)؟', a: 'آدم (يوناس المستقبلي)' },
+          { pts: 600, q: 'ما اسم العالم الموازي الذي تظهر فيه مارثا بدور مختلف؟', a: 'عالم إيفا' },
+          { pts: 600, q: 'ما اسم المحطة النووية في البلدة؟', a: 'محطة ويندن النووية' }
         ]
       },
-      {
-        name: 'مدن ودول',
+      peaky: {
+        title: 'Peaky Blinders',
         qs: [
-          { pts: 200, q: 'ما هي عاصمة المملكة العربية السعودية؟', a: 'الرياض' },
-          { pts: 200, q: 'في أي دولة يوجد برج إيفل؟', a: 'فرنسا (باريس)' },
-          { pts: 400, q: 'ما هي عاصمة اليابان؟', a: 'طوكيو' },
-          { pts: 400, q: 'ما هي أكبر دولة في العالم من حيث المساحة؟', a: 'روسيا' },
-          { pts: 600, q: 'ما هي المدينة التي تلقب بمدينة الضباب؟', a: 'لندن' },
-          { pts: 600, q: 'ما هي عاصمة أستراليا؟', a: 'كانبرا (Canberra)' }
+          { pts: 200, q: 'ما اسم زعيم عصابة بيكي بلايندرز؟', a: 'توماس شيلبي' },
+          { pts: 200, q: 'في أي مدينة تدور أحداث المسلسل؟', a: 'برمنغهام' },
+          { pts: 400, q: 'ما اسم الحانة الخاصة بعائلة شيلبي؟', a: 'ذا غاريسون (The Garrison)' },
+          { pts: 400, q: 'ما الذي كانت تخفيه العصابة داخل قبعاتها؟', a: 'شفرات حلاقة' },
+          { pts: 600, q: 'ما اسم العمة المدبرة في العائلة؟', a: 'بولي غراي' },
+          { pts: 600, q: 'ما اسم السياسي الفاشي الذي واجهه تومي في المواسم الأخيرة؟', a: 'أوزوالد موزلي' }
         ]
       },
-      {
-        name: 'علوم ورياضيات',
+      movies: {
+        title: 'أفلام عالمية (Inception / Interstellar)',
         qs: [
-          { pts: 200, q: 'كم ناتج: 12 × 12 ؟', a: '144' },
-          { pts: 200, q: 'ما هو الغاز الذي نتنفسه للبقاء على قيد الحياة؟', a: 'الأكسجين' },
-          { pts: 400, q: 'ما هو الكوكب الملقب بالكوكب الأحمر؟', a: 'المريخ' },
-          { pts: 400, q: 'كم مجموع زوايا المثلث الداخلية؟', a: '180 درجة' },
-          { pts: 600, q: 'ما هو الرمز الكيميائي للذهب؟', a: 'Au' },
-          { pts: 600, q: 'ما هو الجذر التربيعي للعدد 225؟', a: '15' }
+          { pts: 200, q: 'ما اسم مخرج فيلم Inception و Interstellar؟', a: 'كريستوفر نولان' },
+          { pts: 200, q: 'ما اسم الكوكب المائي في فيلم Interstellar؟', a: 'ميلر (Miller)' },
+          { pts: 400, q: 'ما هي الأداة التي كان يستخدمها كوب للتحقق من الواقع؟', a: 'البلبل (Totem)' },
+          { pts: 400, q: 'ما اسم الثقب الأسود في Interstellar؟', a: 'غارجانتوا (Gargantua)' },
+          { pts: 600, q: 'ما اسم أعمق مستوى في الأحلام داخل Inception؟', a: 'الليمبو (Limbo)' },
+          { pts: 600, q: 'ما اسم الروبوت الصريح في Interstellar؟', a: 'TARS' }
+        ]
+      },
+      football: {
+        title: 'كرة القدم',
+        qs: [
+          { pts: 200, q: 'كم عدد اللاعبين الأساسيين لكل فريق؟', a: '11 لاعباً' },
+          { pts: 200, q: 'بطل كأس العالم 2022؟', a: 'الأرجنتين' },
+          { pts: 400, q: 'الأكثر تتويجاً بدوري أبطال أوروبا؟', a: 'ريال مدريد' },
+          { pts: 400, q: 'الهداف التاريخي لكأس العالم؟', a: 'ميروسلاف كلوزه' },
+          { pts: 600, q: 'سنة تأسيس نادي الهلال السعودي؟', a: '1957' },
+          { pts: 600, q: 'اللاعب الوحيد المتوج بكأس العالم 3 مرات؟', a: 'بيليه' }
+        ]
+      },
+      mw: {
+        title: 'Modern Warfare / Warzone',
+        qs: [
+          { pts: 200, q: 'ما اسم الشخصية الشهيرة بالقناع الجمجمة في MW؟', a: 'Ghost (غوست)' },
+          { pts: 200, q: 'ما اسم أول خريطة باتل رويال في Warzone؟', a: 'Verdansk' },
+          { pts: 400, q: 'ما اسم القائد في MW2 (2009) الذي خان الفريق؟', a: 'الجنرال شيبرد' },
+          { pts: 400, q: 'ما اسم وضع اللعب السريع في خرائط صغيرة؟', a: 'Resurgence' },
+          { pts: 600, q: 'ما اسم الكابتن الأسطوري في سلسلة Modern Warfare؟', a: 'جون برايس (Captain Price)' },
+          { pts: 600, q: 'ما اسم السلاح الذي يُعرف بـ Meta غالباً في الكود؟', a: 'أكثر سلاح توازناً وقوة في التحديث' }
+        ]
+      },
+      fortnite: {
+        title: 'Fortnite',
+        qs: [
+          { pts: 200, q: 'كم عدد اللاعبين في مباراة باتل رويال الكلاسيكية؟', a: '100 لاعب' },
+          { pts: 200, q: 'ما اسم العاصفة التي تصغر مع الوقت؟', a: 'الستورم (Storm)' },
+          { pts: 400, q: 'ما اسم أداة البناء والتكسير الأساسية؟', a: 'البيكاكس (Pickaxe)' },
+          { pts: 400, q: 'ما اسم الجرعة التي تعطي درعاً كاملاً (100 Shield)؟', a: 'Shield Potion / Slurp' },
+          { pts: 600, q: 'ما اسم طور الإبداع وبناء الخرائط؟', a: 'Creative / UEFN' },
+          { pts: 600, q: 'ما هو اسم الحدث الشهير الذي يختم الفصول؟', a: 'Live Event' }
+        ]
+      },
+      rocket: {
+        title: 'Rocket League',
+        qs: [
+          { pts: 200, q: 'كم عدد اللاعبين في الطور الأساسي (3v3)؟', a: '3 ضد 3' },
+          { pts: 200, q: 'ما اسم أشهر سيارة في اللعبة؟', a: 'Octane' },
+          { pts: 400, q: 'ما اسم حركة الطيران بالبوست نحو الكرة؟', a: 'Aerial' },
+          { pts: 400, q: 'ما اسم إعادة تعبئة البوست الكبيرة؟', a: '100 Boost Pad' },
+          { pts: 600, q: 'ما اسم الحركة التي تفجر سيارة الخصم؟', a: 'Demolition (Demo)' },
+          { pts: 600, q: 'ما اسم أعلى رتبة تنافسية في اللعبة؟', a: 'Supersonic Legend (SSL)' }
+        ]
+      },
+      cities: {
+        title: 'مدن وعواصم',
+        qs: [
+          { pts: 200, q: 'عاصمة السعودية؟', a: 'الرياض' },
+          { pts: 200, q: 'مدينة برج إيفل؟', a: 'باريس' },
+          { pts: 400, q: 'عاصمة اليابان؟', a: 'طوكيو' },
+          { pts: 400, q: 'أكبر دولة من حيث المساحة؟', a: 'روسيا' },
+          { pts: 600, q: 'مدينة الضباب؟', a: 'لندن' },
+          { pts: 600, q: 'عاصمة أستراليا؟', a: 'كانبرا' }
+        ]
+      },
+      science: {
+        title: 'علوم ورياضيات',
+        qs: [
+          { pts: 200, q: '12 × 12 ؟', a: '144' },
+          { pts: 200, q: 'غاز التنفس الأساسي؟', a: 'الأكسجين' },
+          { pts: 400, q: 'الكوكب الأحمر؟', a: 'المريخ' },
+          { pts: 400, q: 'مجموع زوايا المثلث؟', a: '180 درجة' },
+          { pts: 600, q: 'رمز الذهب الكيميائي؟', a: 'Au' },
+          { pts: 600, q: 'الجذر التربيعي لـ 225؟', a: '15' }
         ]
       }
-    ];
+    };
 
-    // أسئلة وتحديات صراحة أو تحدي خاصة بالأخويا
     const TD_TRUTHS = [
       'لو انحشرت بموقف صعب الساعة 3 الفجر، مين أعز خوي تتصل عليه أول واحد؟',
       'وش أكثر موقف مضحك صار بينك وبين خويك ما تنسونه أبداً؟',
@@ -412,25 +475,16 @@
       'مين أكثر خوي في القروب يعتمد عليه وقت الجد؟',
       'وش أكبر سر يعرفه عنك خويك وما يعرفه غيره؟',
       'لو ربحت مليون ريال، وش أول هدية تجيبها لأعز خوي؟',
-      'مين أكثر خوي دايم يطنش الرسايل ويرد بعد يومين؟',
-      'وش أكثر لعبة جلدت فيها خويك ومازال ينقهر منها؟',
-      'هل قد ضحيت بشي مهم عشان تفزع لخويك؟',
-      'مين أكثر واحد في الأخويا يسوي نفسه فاهم وهو ما يدري؟',
-      'وش الوعد اللي قطعته على خويك ولسا ما سويته؟'
+      'مين أكثر خوي دايم يطنش الرسايل ويرد بعد يومين؟'
     ];
     const TD_DARES = [
       'اتصل على أعز خوي وقل له: "ترى أنت أغلى واحد عندي" بدون تبرير!',
-      'امدح خويك اللي على يمينك/بعدك بـ 3 صفات فخمة بصوت عالي!',
-      'اكتب رسالة لخويك في القروب: "اعزمني على حسابك اليوم" وانتظر رده!',
-      'قلد طريقة ضحكة أو كلام واحد من الأخويا في الجلسة!',
-      'سو تحدي نظرات مع خويك 20 ثانية بدون ما تضحك!',
-      'احكي قصة قصيرة كيف تعرفت على أعز خوي عندك بأسلوب مذيع أخبار!',
-      'غير لقبك في الجلسة لـ "فزعة القروب" لمدة جولتين!',
-      'أرسل إيموجي عشوائي لأول شخص في الدردشة وقل له "أنت قدها"!',
-      'ارسل فويس تمدح فيه أعز خوي عندك كأنك تشرح في الجامعة!',
-      'قول 5 أشياء تحبها في جلسة الأخويا خلال 10 ثواني!'
+      'امدح خويك بصوت عالي بـ 3 صفات فخمة!',
+      'اكتب لخويك في القروب: "اعزمني على حسابك اليوم"!',
+      'قلد ضحكة أو كلام واحد من الأخويا في الجلسة!',
+      'تحدي نظرات مع خويك 20 ثانية بدون ضحك!',
+      'احكي قصة تعارفك مع أعز خوي بأسلوب مذيع!'
     ];
-
     const BK_WORDS = ['المطعم','الملعب','المدرسة','الطيارة','السينما','البحر','المستشفى','السوق','المسبح','البر'];
 
     let state = {
@@ -438,22 +492,20 @@
       me: null,
       players: [],
       selectedGame: 'codenames',
-      activeGame: null, // null = lobby
+      activeGame: null,
       statusMsg: 'بانتظار المضيف سوف يختار اللعبة والأدوار',
       team1Name: 'الفريق الأزرق',
       team2Name: 'الفريق الأحمر',
-      // codenames
+      sjSelectedCats: ['stranger_things', 'breaking_bad', 'football', 'mw', 'fortnite', 'rocket'],
+      sjScores: [0, 0],
+      sjUsed: [],
       cnWords: [],
       cnTurn: 'blue',
       cnRevealAll: false,
       cnAdminReveal: false,
-      // sienjeem
-      sjScores: [0, 0],
-      sjUsed: [],
-      // barzkarz
+      cnHint: null,
       bkWord: '',
       bkImposterId: '',
-      // truthdare
       tdIndex: 0
     };
 
@@ -473,13 +525,13 @@
 
     function saveRoom() {
       if (!state.roomCode) return;
-      try { localStorage.setItem('wanasah_v4_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
-      if (channel) try { channel.postMessage({ type: 'SYNC_V4', roomCode: state.roomCode, data: state }); } catch (e) {}
+      try { localStorage.setItem('wanasah_v5_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
+      if (channel) try { channel.postMessage({ type: 'SYNC_V5', roomCode: state.roomCode, data: state }); } catch (e) {}
     }
 
     if (channel) {
       channel.onmessage = (e) => {
-        if (e.data && e.data.type === 'SYNC_V4' && state.me && e.data.roomCode === state.roomCode) {
+        if (e.data && e.data.type === 'SYNC_V5' && state.me && e.data.roomCode === state.roomCode) {
           const d = e.data.data;
           const myId = state.me.id;
           state = { ...d, me: d.players.find(p => p.id === myId) || state.me };
@@ -493,10 +545,9 @@
       if (!name) return toast('اكتب اسم اللاعب أولاً!');
       const custom = (document.getElementById('createRoomCode').value || '').trim().toUpperCase();
       state.roomCode = custom || genCode(5);
-      state.me = { id: genCode(8), name, isHost: true, isAdmin: true, team: 'blue' };
+      state.me = { id: genCode(8), name, isHost: true, isAdmin: true, team: 'blue', role: 'guesser' };
       state.players = [state.me];
       state.activeGame = null;
-      state.statusMsg = 'بانتظار المضيف سوف يختار اللعبة والأدوار';
       initCodenamesData();
       saveRoom();
       renderScreen();
@@ -508,14 +559,13 @@
       const code = (document.getElementById('joinRoomCode').value || '').trim().toUpperCase();
       if (!code) return toast('أدخل رمز الغرفة!');
       let ex = null;
-      try { ex = JSON.parse(localStorage.getItem('wanasah_v4_' + code) || 'null'); } catch (e) {}
-      state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'blue' };
+      try { ex = JSON.parse(localStorage.getItem('wanasah_v5_' + code) || 'null'); } catch (e) {}
+      state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'blue', role: 'guesser' };
       if (ex) {
         state = { ...ex, me: state.me, players: [...ex.players, state.me] };
       } else {
         state.roomCode = code;
         state.players = [state.me];
-        state.activeGame = null;
         initCodenamesData();
       }
       saveRoom();
@@ -542,7 +592,6 @@
       state.players = state.players.map(p => p.id === state.me.id ? { ...p, team } : p);
       saveRoom();
       renderScreen();
-      toast(`انتقلت إلى ${team === 'blue' ? state.team1Name : state.team2Name}`);
     }
 
     function selectGame(g) {
@@ -556,6 +605,27 @@
       const sel = document.getElementById('gcard-' + g);
       sel.classList.remove('border-slate-700', 'bg-slate-900/70');
       sel.classList.add('border-cyan-400', 'bg-cyan-950/50');
+      document.getElementById('sjCategoryPickerBox').classList.toggle('hidden-el', g !== 'sienjeem');
+      renderSjPicker();
+      saveRoom();
+    }
+
+    function renderSjPicker() {
+      document.getElementById('sjSelectedCount').textContent = `المختار: ${state.sjSelectedCats.length} / 6`;
+      document.getElementById('sjPickerGrid').innerHTML = Object.entries(SJ_LIBRARY).map(([key, item]) => {
+        const active = state.sjSelectedCats.includes(key);
+        return `<button type="button" onclick="toggleSjCat('${key}')" class="p-3 rounded-xl border text-xs font-black cursor-pointer transition ${active ? 'border-cyan-400 bg-cyan-950/70 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-300'}">${item.title}</button>`;
+      }).join('');
+    }
+
+    function toggleSjCat(key) {
+      if (state.sjSelectedCats.includes(key)) {
+        state.sjSelectedCats = state.sjSelectedCats.filter(k => k !== key);
+      } else {
+        if (state.sjSelectedCats.length >= 6) return toast('الحد المسموح 6 فئات فقط!');
+        state.sjSelectedCats.push(key);
+      }
+      renderSjPicker();
       saveRoom();
     }
 
@@ -565,19 +635,38 @@
       saveRoom();
     }
 
+    function assignSpymaster(playerId, team) {
+      state.players = state.players.map(p => {
+        if (p.id === playerId) return { ...p, team, role: 'spymaster' };
+        if (p.team === team && p.role === 'spymaster') return { ...p, role: 'guesser' };
+        return p;
+      });
+      if (state.me.id === playerId) state.me = state.players.find(p => p.id === playerId);
+      saveRoom();
+      renderScreen();
+      toast('تم تعيين قائد الهنتات بنجاح!');
+    }
+
+    function becomeSpymaster() {
+      assignSpymaster(state.me.id, state.me.team);
+    }
+
     function hostStartSelectedGame() {
+      if (state.selectedGame === 'sienjeem' && state.sjSelectedCats.length === 0) {
+        return toast('اختر فئة واحدة على الأقل (حتى 6 فئات)!');
+      }
       state.activeGame = state.selectedGame;
       if (state.activeGame === 'codenames') initCodenamesData();
-      if (state.activeGame === 'barzkarz') bkNewRound(true);
       if (state.activeGame === 'sienjeem') { state.sjScores = [0, 0]; state.sjUsed = []; }
+      if (state.activeGame === 'barzkarz') bkNewRound(true);
       saveRoom();
       renderScreen();
     }
 
     function restartCurrentGame() {
-      if (state.activeGame === 'codenames') { initCodenamesData(); toast('بدأت جولة جديدة بكلمات جديدة!'); }
+      if (state.activeGame === 'codenames') { initCodenamesData(); toast('جولة جديدة بكلمات جديدة!'); }
       else if (state.activeGame === 'sienjeem') { state.sjUsed = []; state.sjScores = [0, 0]; toast('تمت إعادة تعيين سين جيم!'); }
-      else if (state.activeGame === 'barzkarz') { bkNewRound(true); toast('سالفة ودور جديد!'); }
+      else if (state.activeGame === 'barzkarz') { bkNewRound(true); toast('سالفة جديدة!'); }
       else if (state.activeGame === 'truthdare') { tdNextTurn(); }
       saveRoom();
       renderScreen();
@@ -600,10 +689,15 @@
         document.getElementById('hostSetupBox').classList.toggle('hidden-el', !isHost);
         document.getElementById('guestWaitingBox').classList.toggle('hidden-el', isHost);
         document.getElementById('guestWaitTitle').textContent = state.statusMsg;
+        document.getElementById('sjCategoryPickerBox').classList.toggle('hidden-el', state.selectedGame !== 'sienjeem');
+        renderSjPicker();
         document.getElementById('lobbyPlayersList').innerHTML = state.players.map(p => `
-          <div class="flex items-center justify-between bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-sm">
-            <span class="font-bold">${p.name} ${p.isHost ? '👑' : ''}</span>
-            <span class="text-xs ${p.team === 'blue' ? 'text-blue-300' : 'text-rose-300'}">${p.team === 'blue' ? state.team1Name : state.team2Name}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs">
+            <span class="font-bold text-sm">${p.name} ${p.isHost ? '👑' : ''} ${p.role === 'spymaster' ? '🕵️ قائد' : ''}</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="assignSpymaster('${p.id}','blue')" class="bg-blue-700 px-2 py-1 rounded font-bold cursor-pointer">قائد 1</button>
+              <button type="button" onclick="assignSpymaster('${p.id}','red')" class="bg-rose-700 px-2 py-1 rounded font-bold cursor-pointer">قائد 2</button>
+            </div>
           </div>`).join('');
         return;
       }
@@ -627,7 +721,7 @@
       if (state.activeGame === 'truthdare') renderTD();
     }
 
-    // ===== كود نيمز =====
+    // كود نيمز
     function initCodenamesData() {
       const words = [...CN_WORDS].sort(() => Math.random() - 0.5).slice(0, 25);
       const roles = [...Array(9).fill('blue'), ...Array(8).fill('red'), ...Array(7).fill('neutral'), 'assassin'].sort(() => Math.random() - 0.5);
@@ -635,11 +729,24 @@
       state.cnTurn = 'blue';
       state.cnRevealAll = false;
       state.cnAdminReveal = false;
+      state.cnHint = null;
+    }
+
+    function sendHumanHint() {
+      if (state.me.role !== 'spymaster') return toast('فقط قائد الهنتات يقدر يرسل هنت!');
+      const word = (document.getElementById('cnHintWordInput').value || '').trim();
+      const num = Number(document.getElementById('cnHintNumInput').value || 1);
+      if (!word) return toast('اكتب الهنت أولاً!');
+      state.cnHint = { by: state.me.name, team: state.cnTurn, word, num };
+      document.getElementById('cnHintWordInput').value = '';
+      saveRoom();
+      renderCodenames();
     }
 
     function cnClickCard(i) {
       const c = state.cnWords[i];
       if (!c || c.revealed || state.cnRevealAll) return;
+      if (state.me.role === 'spymaster') return toast('قائد الهنتات لا يضغط على الكلمات!');
       c.revealed = true;
       if (c.role === 'assassin') {
         document.getElementById('blackLossModal').classList.remove('hidden-el');
@@ -662,21 +769,11 @@
       state.cnTurn = state.cnTurn === 'blue' ? 'red' : 'blue';
       saveRoom();
       renderCodenames();
-      toast(`الدور الآن على: ${state.cnTurn === 'blue' ? state.team1Name : state.team2Name}`);
     }
 
     function cnToggleReveal() {
       state.cnAdminReveal = !state.cnAdminReveal;
       renderCodenames();
-    }
-
-    function cnGenerateHint() {
-      const list = state.cnWords.filter(c => !c.revealed && c.role === state.cnTurn);
-      if (!list.length) return;
-      const w = list[Math.floor(Math.random() * list.length)].word;
-      const h = CN_HINTS[w] || 'إشارة';
-      const num = Math.min(list.length, Math.random() > 0.5 ? 2 : 1);
-      document.getElementById('cnHintText').textContent = `🤖 هنت AI (${state.cnTurn === 'blue' ? state.team1Name : state.team2Name}): «${h}» — (${num})`;
     }
 
     function renderCodenames() {
@@ -687,8 +784,17 @@
       document.getElementById('cnRedLeftBadge').textContent = `${state.team2Name}: ${rLeft}`;
       document.getElementById('cnAdminRevealBtn').classList.toggle('hidden-el', !state.me.isAdmin);
 
+      const spies = state.players.filter(p => p.role === 'spymaster').map(p => `${p.name} (${p.team === 'blue' ? state.team1Name : state.team2Name})`);
+      document.getElementById('cnSpyNames').textContent = spies.length ? `قادة الهنتات: ${spies.join(' | ')}` : 'لا يوجد قائد هنتات معيّن بعد';
+
+      document.getElementById('cnCurrentHintDisplay').textContent = state.cnHint
+        ? `«${state.cnHint.word}» — (${state.cnHint.num}) من القائد ${state.cnHint.by}`
+        : 'لا يوجد هنت بعد — القائد يكتب هنت ورقم';
+
+      const isSpy = state.me.role === 'spymaster';
+      const showAll = state.cnRevealAll || isSpy || (state.cnAdminReveal && state.me.isAdmin);
       document.getElementById('codenamesGrid').innerHTML = state.cnWords.map((c, i) => {
-        const show = c.revealed || state.cnRevealAll || (state.cnAdminReveal && state.me.isAdmin);
+        const show = c.revealed || showAll;
         let cls = 'cn-unrevealed';
         if (show) {
           if (c.role === 'blue') cls = 'cn-blue';
@@ -700,31 +806,35 @@
       }).join('');
     }
 
-    // ===== سين جيم =====
+    // سين جيم
     function renderSienJeem() {
       document.getElementById('sjTeam1Title').textContent = state.team1Name;
       document.getElementById('sjTeam2Title').textContent = state.team2Name;
       document.getElementById('sjScore1').textContent = state.sjScores[0];
       document.getElementById('sjScore2').textContent = state.sjScores[1];
-      document.getElementById('sjCategoriesBoard').innerHTML = SJ_CATEGORIES.map((cat, ci) => `
-        <div class="glass rounded-2xl p-4">
-          <h3 class="text-center font-black text-cyan-300 mb-3 text-base">${cat.name}</h3>
+      const cats = state.sjSelectedCats.slice(0, 6);
+      document.getElementById('sjCategoriesBoard').innerHTML = cats.map((key) => {
+        const cat = SJ_LIBRARY[key];
+        if (!cat) return '';
+        return `<div class="glass rounded-2xl p-4">
+          <h3 class="text-center font-black text-cyan-300 mb-3 text-base">${cat.title}</h3>
           <div class="grid grid-cols-2 gap-2">
             ${cat.qs.map((item, qi) => {
-              const id = `${ci}_${qi}`;
+              const id = `${key}_${qi}`;
               const used = state.sjUsed.includes(id);
-              return `<button type="button" onclick="openSjQ('${id}', ${ci}, ${qi})" ${used ? 'disabled' : ''} class="py-3 rounded-xl font-black text-lg cursor-pointer transition ${used ? 'bg-slate-800 text-slate-600' : 'bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-white'}">${item.pts}</button>`;
+              return `<button type="button" onclick="openSjQ('${id}', '${key}', ${qi})" ${used ? 'disabled' : ''} class="py-3 rounded-xl font-black text-lg cursor-pointer transition ${used ? 'bg-slate-800 text-slate-600' : 'bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-white'}">${item.pts}</button>`;
             }).join('')}
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
-    function openSjQ(id, ci, qi) {
-      const cat = SJ_CATEGORIES[ci];
+    function openSjQ(id, key, qi) {
+      const cat = SJ_LIBRARY[key];
       const item = cat.qs[qi];
       currentSjBtnId = id;
       currentSjPts = item.pts;
-      document.getElementById('sjModalMeta').textContent = `${cat.name} — ${item.pts} نقطة`;
+      document.getElementById('sjModalMeta').textContent = `${cat.title} — ${item.pts} نقطة`;
       document.getElementById('sjModalQ').textContent = item.q;
       document.getElementById('sjModalA').textContent = `الإجابة: ${item.a}`;
       document.getElementById('sjModalA').classList.add('hidden-el');
@@ -745,7 +855,7 @@
       renderSienJeem();
     }
 
-    // ===== لعبة برز كرز =====
+    // برز كرز
     function bkNewRound(skipSave = false) {
       state.bkWord = BK_WORDS[Math.floor(Math.random() * BK_WORDS.length)];
       const randPlayer = state.players[Math.floor(Math.random() * state.players.length)];
@@ -753,38 +863,24 @@
       bkShowRole = false;
       if (!skipSave) { saveRoom(); renderBarzKarz(); }
     }
-
-    function bkToggleMyRole() {
-      bkShowRole = !bkShowRole;
-      renderBarzKarz();
-    }
-
+    function bkToggleMyRole() { bkShowRole = !bkShowRole; renderBarzKarz(); }
     function renderBarzKarz() {
       document.getElementById('bkMyName').textContent = state.me.name;
       const box = document.getElementById('bkMyRoleBox');
-      if (!bkShowRole) {
-        box.textContent = 'اضغط الزر لإظهار دورك السري';
-        box.className = 'text-xl font-bold text-slate-300 min-h-[70px] flex items-center justify-center';
-      } else if (state.me.id === state.bkImposterId) {
-        box.textContent = '🚨 أنت «برز كرز» (برا السالفة)! حاول تعرف المكان بدون ما تنكشف.';
-        box.className = 'text-xl font-black text-rose-400 min-h-[70px] flex items-center justify-center';
-      } else {
-        box.textContent = `✅ أنت داخل السالفة — الكلمة هي: «${state.bkWord}»`;
-        box.className = 'text-2xl font-black text-emerald-400 min-h-[70px] flex items-center justify-center';
-      }
+      if (!bkShowRole) { box.textContent = 'اضغط الزر لإظهار دورك السري'; box.className = 'text-xl font-bold text-slate-300 min-h-[70px] flex items-center justify-center'; }
+      else if (state.me.id === state.bkImposterId) { box.textContent = '🚨 أنت «برز كرز» (برا السالفة)!'; box.className = 'text-2xl font-black text-rose-400 min-h-[70px] flex items-center justify-center'; }
+      else { box.textContent = `✅ الكلمة هي: «${state.bkWord}»`; box.className = 'text-2xl font-black text-emerald-400 min-h-[70px] flex items-center justify-center'; }
     }
 
-    // ===== صراحة أو تحدي =====
+    // صراحة أو تحدي
     function renderTD() {
       const p = state.players[state.tdIndex % state.players.length] || state.me;
       document.getElementById('tdTurnPlayer').textContent = p.name;
     }
-
     function tdPick(type) {
       const arr = type === 'truth' ? TD_TRUTHS : TD_DARES;
       document.getElementById('tdText').textContent = arr[Math.floor(Math.random() * arr.length)];
     }
-
     function tdNextTurn() {
       state.tdIndex++;
       document.getElementById('tdText').textContent = 'اختر «صراحة» أو «تحدي»!';
