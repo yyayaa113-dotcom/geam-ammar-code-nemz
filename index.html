@@ -107,7 +107,7 @@
         <div class="bg-slate-900/70 border border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <h2 class="text-xl font-black text-cyan-300 mb-2">🎮 انضمام بالرمز أو الرابط</h2>
-            <p class="text-slate-400 text-sm mb-4">ادخل غرفة المضيف فوراً وتابع إشعارات الدخول.</p>
+            <p class="text-slate-400 text-sm mb-4">ادخل غرفة المضيف فوراً واختر فريقك.</p>
             <input id="joinRoomCode" type="text" placeholder="رمز الغرفة..."
               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm mb-3 uppercase" />
           </div>
@@ -117,9 +117,30 @@
     </div>
   </div>
 
+  <!-- قائمة صغيرة للفرق (مشتركة بين اللوبي واللعبة) -->
+  <div id="sharedTeamsWrapper" class="max-w-7xl mx-auto hidden-el">
+    <div id="miniTeamsRoster" class="glass rounded-2xl p-3 mb-4 grid grid-cols-2 gap-3 text-xs">
+      <div class="bg-blue-950/50 border border-blue-500/40 rounded-xl p-2.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="miniTeam1Title" class="font-black text-blue-300">الفريق الأول</span>
+          <span id="miniTeam1Count" class="bg-blue-600 text-white px-2 py-0.5 rounded-full font-black">0</span>
+        </div>
+        <div id="miniTeam1Names" class="flex flex-wrap gap-1 text-slate-100 font-bold">لا يوجد لاعبون</div>
+      </div>
+
+      <div class="bg-rose-950/50 border border-rose-500/40 rounded-xl p-2.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="miniTeam2Title" class="font-black text-rose-300">الفريق الثاني</span>
+          <span id="miniTeam2Count" class="bg-rose-600 text-white px-2 py-0.5 rounded-full font-black">0</span>
+        </div>
+        <div id="miniTeam2Names" class="flex flex-wrap gap-1 text-slate-100 font-bold">لا يوجد لاعبون</div>
+      </div>
+    </div>
+  </div>
+
   <!-- 2. شاشة اللوبي والانتظار -->
   <div id="lobbyScreen" class="max-w-6xl mx-auto hidden-el">
-    <header class="glass rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-xl font-black text-cyan-300">منصة الوناسة والطفش</span>
         <span class="neon-badge px-3 py-1 rounded-full text-xs font-extrabold text-cyan-200">👑 مسؤول اللعبة: عمار الحربي</span>
@@ -138,15 +159,15 @@
     </div>
 
     <!-- عرض الضيف -->
-    <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-10 text-center max-w-2xl mx-auto mt-6">
-      <div class="text-5xl mb-4 animate-pulse">⏳</div>
-      <h2 id="guestWaitTitle" class="text-2xl md:text-3xl font-black text-cyan-300 mb-3">بانتظار المضيف سوف يختار اللعبة والأدوار</h2>
-      <p class="text-slate-400 text-sm mb-6">تقدر تختار فريقك الحين، وأول ما يبدأ المضيف بتدخل معه تلقائياً.</p>
-      <div class="flex justify-center gap-3 flex-wrap mb-4">
-        <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔵 انضم للفريق الأول</button>
-        <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔴 انضم للفريق الثاني</button>
+    <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-8 text-center max-w-2xl mx-auto mt-4">
+      <div class="text-5xl mb-3 animate-pulse">⏳</div>
+      <h2 id="guestWaitTitle" class="text-2xl md:text-3xl font-black text-cyan-300 mb-2">بانتظار المضيف سوف يختار اللعبة والأدوار</h2>
+      <p class="text-slate-400 text-sm mb-5">اختر فريقك الآن — يبان اسمك فوراً في القائمة الصغيرة.</p>
+      <div class="flex justify-center gap-3 flex-wrap mb-3">
+        <button type="button" id="guestBtnBlue" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔵 الفريق الأول</button>
+        <button type="button" id="guestBtnRed" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔴 الفريق الثاني</button>
       </div>
-      <div id="guestPlayersList" class="text-xs text-slate-300 flex flex-wrap justify-center gap-2"></div>
+      <div id="guestMyTeamBadge" class="text-xs font-bold text-cyan-300"></div>
     </div>
 
     <!-- عرض المضيف -->
@@ -220,8 +241,8 @@
         </div>
 
         <div class="glass rounded-3xl p-6">
-          <h2 class="text-lg font-black text-white mb-3">3️⃣ اللاعبين في الغرفة</h2>
-          <div id="lobbyPlayersList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+          <h2 class="text-lg font-black text-white mb-3">3️⃣ تعيين فرق اللاعبين (المسؤول)</h2>
+          <div id="lobbyPlayersList" class="space-y-2 max-h-56 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -236,7 +257,7 @@
 
   <!-- 3. شاشة اللعب الفعلية -->
   <div id="gameScreen" class="max-w-7xl mx-auto hidden-el">
-    <header class="glass rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <span id="activeGameTitle" class="text-2xl font-black text-cyan-300">اللعبة</span>
         <span class="neon-badge px-3 py-1 rounded-full text-xs font-extrabold text-cyan-200">👑 مسؤول اللعبة: عمار الحربي</span>
@@ -327,7 +348,7 @@
 
   <script>
     let channel = null;
-    try { channel = new BroadcastChannel('wanasah_v7_sync'); } catch (e) {}
+    try { channel = new BroadcastChannel('wanasah_v8_sync'); } catch (e) {}
 
     const CN_WORDS = [
       'ثمن','بلورة','صامولة','لحن','شعرة','شاهد','خطاب','صيف','عصير','دقيقة',
@@ -357,7 +378,6 @@
     const TD_DARES = ['امدح خويك قدام الكل!', 'قلد صوت معلق كرة!'];
     const BK_WORDS = ['المطعم','الملعب','المدرسة','الطيارة','السينما'];
 
-    let activeSjSection = 'all';
     let bkShowRole = false;
 
     let state = {
@@ -395,34 +415,43 @@
     function genCode(n = 5) { return Math.random().toString(36).substring(2, 2 + n).toUpperCase(); }
     function isLeoAdmin(name) { return name.trim().toLowerCase() === 'leo ammar'; }
 
-    function encodeHashState() {
-      try {
-        const compact = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-        window.location.hash = `room=${state.roomCode}&s=${compact}`;
-      } catch (e) {}
-    }
-
     function saveRoom() {
       if (!state.roomCode) return;
-      try { localStorage.setItem('wanasah_v7_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
-      encodeHashState();
-      if (channel) try { channel.postMessage({ type: 'SYNC_V7', roomCode: state.roomCode, data: state }); } catch (e) {}
+      try { localStorage.setItem('wanasah_v8_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
+      try { window.history.replaceState(null, '', `#room=${state.roomCode}`); } catch (e) {}
+      if (channel) {
+        try { channel.postMessage({ type: 'SYNC_V8', roomCode: state.roomCode, data: state }); } catch (e) {}
+      }
     }
+
+    window.addEventListener('storage', (e) => {
+      if (!state.me || !state.roomCode) return;
+      if (e.key === 'wanasah_v8_' + state.roomCode && e.newValue) {
+        try {
+          const d = JSON.parse(e.newValue);
+          mergeRemoteState(d);
+        } catch (err) {}
+      }
+    });
 
     if (channel) {
       channel.onmessage = (e) => {
-        if (e.data && e.data.type === 'SYNC_V7' && state.me && e.data.roomCode === state.roomCode) {
-          const d = e.data.data;
-          const myId = state.me.id;
-          const prevCount = state.players.length;
-          state = { ...d, me: d.players.find(p => p.id === myId) || state.me };
-          if (d.players.length > prevCount) {
-            const newest = d.players[d.players.length - 1];
-            toast(`🔔 دخل ${newest.name} إلى الغرفة!`);
-          }
-          renderScreen();
+        if (e.data && e.data.type === 'SYNC_V8' && state.me && e.data.roomCode === state.roomCode) {
+          mergeRemoteState(e.data.data);
         }
       };
+    }
+
+    function mergeRemoteState(d) {
+      const myId = state.me.id;
+      const prevCount = state.players.length;
+      const updatedMe = d.players.find(p => p.id === myId) || state.me;
+      state = { ...d, me: updatedMe };
+      if (d.players.length > prevCount) {
+        const newest = d.players[d.players.length - 1];
+        if (newest && newest.id !== myId) toast(`🔔 دخل ${newest.name} إلى الغرفة!`);
+      }
+      renderScreen();
     }
 
     function createRoom() {
@@ -446,7 +475,7 @@
       if (!code) return toast('أدخل رمز الغرفة!');
 
       let ex = null;
-      try { ex = JSON.parse(localStorage.getItem('wanasah_v7_' + code) || 'null'); } catch (e) {}
+      try { ex = JSON.parse(localStorage.getItem('wanasah_v8_' + code) || 'null'); } catch (e) {}
 
       state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'red', role: 'guesser' };
       if (ex) {
@@ -468,32 +497,59 @@
       state.activeGame = null;
       state.roomCode = '';
       document.getElementById('entryScreen').classList.remove('hidden-el');
+      document.getElementById('sharedTeamsWrapper').classList.add('hidden-el');
       document.getElementById('lobbyScreen').classList.add('hidden-el');
       document.getElementById('gameScreen').classList.add('hidden-el');
     }
 
     function copyInviteLink() {
-      encodeHashState();
-      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      const base = (window.location.href || '').split('#')[0];
+      const url = `${base}#room=${state.roomCode}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
       toast('تم نسخ رابط الغرفة! ✅');
     }
 
     function pickTeam(team) {
+      if (!state.me) return;
       state.me.team = team;
-      if (state.me.role === 'spymaster' && state.aiSpymasters[team]) {
+      if (state.me.role === 'spymaster' && state.aiSpymasters && state.aiSpymasters[team]) {
         state.me.role = 'guesser';
       }
-      state.players = state.players.map(p => p.id === state.me.id ? { ...p, team: state.me.team, role: state.me.role } : p);
+      const exists = state.players.some(p => p.id === state.me.id);
+      state.players = exists
+        ? state.players.map(p => p.id === state.me.id ? { ...p, team: state.me.team, role: state.me.role } : p)
+        : [...state.players, { ...state.me }];
+
       saveRoom();
       renderScreen();
+      toast(`تم اختيار ${team === 'blue' ? (state.team1Name || 'الفريق الأول') : (state.team2Name || 'الفريق الثاني')} ✅`);
+    }
+
+    function hostSetPlayerTeam(playerId, team) {
+      const isHost = state.me && (state.me.isHost || state.me.isAdmin);
+      if (!isHost) return toast('فقط مسؤول اللعبة يقدر يغير فرق اللاعبين!');
+
+      state.players = state.players.map(p => {
+        if (p.id !== playerId) return p;
+        const nextRole = (p.role === 'spymaster' && state.aiSpymasters && state.aiSpymasters[team]) ? 'guesser' : p.role;
+        return { ...p, team, role: nextRole };
+      });
+
+      if (state.me && state.me.id === playerId) {
+        state.me = state.players.find(p => p.id === playerId) || state.me;
+      }
+
+      saveRoom();
+      renderScreen();
+      toast('تم تحديث فريق اللاعب!');
     }
 
     function toggleAiSpymaster(team, enabled) {
       state.aiSpymasters[team] = enabled;
       if (enabled) {
         state.players = state.players.map(p => p.team === team && p.role === 'spymaster' ? { ...p, role: 'guesser' } : p);
-        if (state.me.team === team && state.me.role === 'spymaster') state.me.role = 'guesser';
-        toast(`تم تعيين AI كقائد للفريق ${team === 'blue' ? 'الأول' : 'الثاني'} — لا يمكن تعيين قائد بشري له.`);
+        if (state.me && state.me.team === team && state.me.role === 'spymaster') state.me.role = 'guesser';
+        toast(`تم تعيين AI كقائد للفريق ${team === 'blue' ? 'الأول' : 'الثاني'}`);
       }
       saveRoom();
       renderScreen();
@@ -528,6 +584,7 @@
       state.team1Name = document.getElementById('team1NameInput').value || 'الفريق الأزرق';
       state.team2Name = document.getElementById('team2NameInput').value || 'الفريق الأحمر';
       saveRoom();
+      renderMiniTeamsRoster();
     }
 
     function hostStartSelectedGame() {
@@ -555,26 +612,72 @@
       renderScreen();
     }
 
+    function renderMiniTeamsRoster() {
+      const bluePlayers = state.players.filter(p => p.team === 'blue');
+      const redPlayers = state.players.filter(p => p.team === 'red');
+
+      document.getElementById('miniTeam1Title').textContent = state.team1Name || 'الفريق الأول';
+      document.getElementById('miniTeam2Title').textContent = state.team2Name || 'الفريق الثاني';
+      document.getElementById('miniTeam1Count').textContent = bluePlayers.length;
+      document.getElementById('miniTeam2Count').textContent = redPlayers.length;
+
+      document.getElementById('miniTeam1Names').innerHTML = bluePlayers.length
+        ? bluePlayers.map(p => `<span class="bg-blue-700/70 px-2 py-0.5 rounded-lg">${p.name}${p.isHost ? ' 👑' : ''}</span>`).join('')
+        : '<span class="text-slate-400">لا يوجد لاعبون</span>';
+
+      document.getElementById('miniTeam2Names').innerHTML = redPlayers.length
+        ? redPlayers.map(p => `<span class="bg-rose-700/70 px-2 py-0.5 rounded-lg">${p.name}${p.isHost ? ' 👑' : ''}</span>`).join('')
+        : '<span class="text-slate-400">لا يوجد لاعبون</span>';
+    }
+
     function renderScreen() {
+      if (!state.me || !state.roomCode) return;
       document.getElementById('entryScreen').classList.add('hidden-el');
+      document.getElementById('sharedTeamsWrapper').classList.remove('hidden-el');
       document.getElementById('joinFeedText').textContent = (state.joinLog || []).join(' • ') || 'جاهز';
+      renderMiniTeamsRoster();
+
+      const isHost = !!(state.me.isHost || state.me.isAdmin);
 
       if (!state.activeGame) {
         document.getElementById('gameScreen').classList.add('hidden-el');
         document.getElementById('lobbyScreen').classList.remove('hidden-el');
         document.getElementById('lobbyRoomBadge').textContent = `رمز الغرفة: ${state.roomCode}`;
-        const isHost = state.me.isHost || state.me.isAdmin;
         document.getElementById('hostSetupBox').classList.toggle('hidden-el', !isHost);
         document.getElementById('guestWaitingBox').classList.toggle('hidden-el', isHost);
+
+        const myTeamLabel = state.me.team === 'blue' ? (state.team1Name || 'الفريق الأول') : (state.team2Name || 'الفريق الثاني');
+        document.getElementById('guestMyTeamBadge').textContent = `فريقك الحالي: ${myTeamLabel}`;
+        document.getElementById('guestBtnBlue').classList.toggle('ring-2', state.me.team === 'blue');
+        document.getElementById('guestBtnRed').classList.toggle('ring-2', state.me.team === 'red');
+
         document.getElementById('aiBlueToggle').checked = !!state.aiSpymasters.blue;
         document.getElementById('aiRedToggle').checked = !!state.aiSpymasters.red;
-        document.getElementById('lobbyPlayersList').innerHTML = state.players.map(p => `
-          <div class="flex items-center justify-between bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs">
-            <span class="font-bold">${p.name} ${p.isHost ? '👑' : ''}</span>
-            <span class="text-cyan-300">${p.team === 'blue' ? state.team1Name : state.team2Name}</span>
-          </div>`).join('');
-        document.getElementById('guestPlayersList').innerHTML = state.players.map(p =>
-          `<span class="bg-slate-800 px-3 py-1 rounded-full">${p.name}</span>`).join('');
+
+        document.getElementById('lobbyPlayersList').innerHTML = state.players.map(p => {
+          const isBlue = p.team === 'blue';
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs">
+              <span class="font-bold text-sm">
+                ${p.name} ${p.isHost ? '👑' : ''}
+                <span class="text-[11px] px-2 py-0.5 rounded-full mr-1 ${isBlue ? 'bg-blue-600/30 text-blue-200' : 'bg-rose-600/30 text-rose-200'}">
+                  ${isBlue ? (state.team1Name || 'الفريق الأول') : (state.team2Name || 'الفريق الثاني')}
+                </span>
+              </span>
+              ${isHost ? `
+                <div class="flex gap-1">
+                  <button type="button" onclick="hostSetPlayerTeam('${p.id}','blue')"
+                    class="px-2.5 py-1 rounded font-bold cursor-pointer ${isBlue ? 'bg-blue-600 text-white ring-1 ring-cyan-300' : 'bg-slate-800 text-blue-300 hover:bg-blue-900/60'}">
+                    الفريق الأول
+                  </button>
+                  <button type="button" onclick="hostSetPlayerTeam('${p.id}','red')"
+                    class="px-2.5 py-1 rounded font-bold cursor-pointer ${!isBlue ? 'bg-rose-600 text-white ring-1 ring-amber-300' : 'bg-slate-800 text-rose-300 hover:bg-rose-900/60'}">
+                    الفريق الثاني
+                  </button>
+                </div>
+              ` : ''}
+            </div>`;
+        }).join('');
         return;
       }
 
@@ -587,7 +690,6 @@
         document.getElementById('view-' + g).classList.toggle('hidden-el', g !== state.activeGame);
       });
 
-      const isHost = state.me.isHost || state.me.isAdmin;
       document.getElementById('hostRestartBtn').classList.toggle('hidden-el', !isHost);
       document.getElementById('hostEndGameBtn').classList.toggle('hidden-el', !isHost);
 
@@ -745,10 +847,6 @@
       try {
         const h = new URLSearchParams((window.location.hash || '').replace('#', ''));
         if (h.get('room')) document.getElementById('joinRoomCode').value = h.get('room');
-        if (h.get('s')) {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(h.get('s')))));
-          if (decoded && decoded.roomCode) state = { ...state, ...decoded };
-        }
       } catch (e) {}
     });
   </script>
