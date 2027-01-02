@@ -52,38 +52,66 @@
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden-el bg-slate-900/95 border border-cyan-400/60 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-bold"></div>
 
-  <!-- 1. الدخول -->
-  <div id="entryScreen" class="max-w-4xl mx-auto mt-6 md:mt-14">
-    <div class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 neon-badge px-5 py-2 rounded-full text-sm font-extrabold text-cyan-200 mb-4">
+  <!-- 1. الدخول واختيار الغرف -->
+  <div id="entryScreen" class="max-w-5xl mx-auto mt-4 md:mt-10 space-y-5">
+    <div class="text-center">
+      <div class="inline-flex items-center gap-2 neon-badge px-5 py-2 rounded-full text-sm font-extrabold text-cyan-200 mb-3">
         <span>👑</span><span>مسؤول اللعبة: عمار الحربي</span>
       </div>
-      <h1 class="text-4xl md:text-6xl font-black bg-gradient-to-l from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-3">
+      <h1 class="text-4xl md:text-6xl font-black bg-gradient-to-l from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
         منصة الوناسة والطفش
       </h1>
+      <p class="text-slate-300 text-sm md:text-base">المضيف يختار اللعبة أولاً • غرف عامة وخاصة • سجل دخول وخروج مباشر</p>
     </div>
 
-    <div class="glass rounded-3xl p-6 md:p-8 shadow-2xl space-y-5">
-      <div>
-        <label class="block text-sm font-bold text-cyan-300 mb-2">اسم اللاعب</label>
-        <input id="playerNameInput" type="text" placeholder="اكتب اسمك هنا..."
-          class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-400 rounded-2xl px-4 py-3.5 text-white outline-none text-base font-semibold" />
+    <div class="glass rounded-3xl p-6 space-y-6">
+      <div class="grid md:grid-cols-3 gap-4 items-end">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-bold text-cyan-300 mb-2">اسم اللاعب</label>
+          <input id="playerNameInput" type="text" placeholder="اكتب اسمك هنا..."
+            class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-400 rounded-2xl px-4 py-3 text-white outline-none text-base font-semibold" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-purple-300 mb-2">اللعبة المبدئية للمضيف</label>
+          <select id="createGameSelect" class="w-full bg-slate-900/90 border border-slate-700 rounded-2xl px-3 py-3 text-white outline-none text-sm font-bold">
+            <option value="codenames">🕵️ كود نيمز</option>
+            <option value="sienjeem">🧠 سين جيم</option>
+            <option value="barzkarz">🎭 برز كرز</option>
+            <option value="truthdare">🔥 صراحة أو تحدي</option>
+          </select>
+        </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4">
+        <!-- إنشاء غرفة -->
         <div class="bg-slate-900/70 border border-purple-500/40 rounded-2xl p-5 space-y-3">
-          <h2 class="text-xl font-black text-purple-300">🚀 إنشاء غرفة (مضيف)</h2>
-          <input id="createRoomCode" type="text" placeholder="رمز الغرفة (اختياري)"
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm uppercase" />
-          <button type="button" onclick="createRoom()" class="w-full neon-btn text-white font-extrabold py-3.5 rounded-xl cursor-pointer">إنشاء غرفة</button>
+          <h2 class="text-xl font-black text-purple-300">🚀 إنشاء غرفة جديدة</h2>
+          <input id="roomTitleInput" type="text" placeholder="اسم الغرفة (مثال: جلسة الأخويا)"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm" />
+          <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer">
+            <input id="roomPrivateToggle" type="checkbox" class="w-4 h-4 accent-amber-400" />
+            <span>غرفة خاصة (تُفتح فقط بكودها الفعلي، ولا تظهر في القائمة العامة)</span>
+          </label>
+          <button type="button" onclick="createRoom()" class="w-full neon-btn text-white font-extrabold py-3.5 rounded-xl cursor-pointer">إنشاء الغرفة وتوليد كودها</button>
         </div>
 
-        <div class="bg-slate-900/70 border border-cyan-500/40 rounded-2xl p-5 space-y-3">
-          <h2 class="text-xl font-black text-cyan-300">🎮 انضمام بالرمز</h2>
-          <input id="joinRoomCode" type="text" placeholder="رمز الغرفة..."
+        <!-- دخول غرفة خاصة بكودها الحقيقي -->
+        <div class="bg-slate-900/70 border border-amber-500/40 rounded-2xl p-5 space-y-3">
+          <h2 class="text-xl font-black text-amber-300">🔒 دخول غرفة خاصة</h2>
+          <p class="text-xs text-slate-400">للدخول العادي اختر من قائمة الغرف بالأسفل. الغرف الخاصة تحتاج كود المضيف الصحيح.</p>
+          <input id="privateCodeInput" type="text" placeholder="أدخل كود الغرفة الخاصة..."
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm uppercase" />
-          <button type="button" onclick="joinRoom()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold py-3.5 rounded-xl cursor-pointer">انضمام إلى الغرفة</button>
+          <button type="button" onclick="joinPrivateRoom()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-3.5 rounded-xl cursor-pointer">دخول الغرفة الخاصة</button>
         </div>
+      </div>
+
+      <!-- قائمة الغرف الموجودة -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-black text-cyan-300">📋 الغرف الموجودة حالياً</h3>
+          <button type="button" onclick="renderRoomsList()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">تحديث القائمة</button>
+        </div>
+        <div id="roomsListGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </div>
   </div>
@@ -112,41 +140,51 @@
   <div id="lobbyScreen" class="max-w-6xl mx-auto hidden-el space-y-4">
     <header class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xl font-black text-cyan-300">لوبي الغرفة</span>
+        <span id="lobbyRoomTitle" class="text-xl font-black text-cyan-300">الغرفة</span>
         <span id="lobbyRoomBadge" class="bg-slate-800 border border-slate-600 px-3 py-1 rounded-full text-xs font-bold"></span>
+        <span id="lobbyGameBadge" class="bg-purple-900/60 border border-purple-400/50 px-3 py-1 rounded-full text-xs font-bold text-purple-200"></span>
       </div>
       <div class="flex gap-2">
-        <button type="button" onclick="copyInviteLink()" class="bg-emerald-600 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">📋 نسخ الرابط</button>
-        <button type="button" onclick="leaveAll()" class="bg-rose-600/80 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">خروج</button>
+        <button type="button" onclick="copyRoomCode()" class="bg-emerald-600 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">📋 نسخ كود الغرفة</button>
+        <button type="button" onclick="leaveRoom()" class="bg-rose-600 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">خروج من الغرفة</button>
       </div>
     </header>
 
-    <div class="glass rounded-2xl px-4 py-2.5 text-xs text-emerald-300 font-bold">
-      🔔 سجل الغرفة: <span id="joinFeedText" class="text-slate-200">جاهز</span>
+    <!-- سجل الدخول والخروج -->
+    <div class="glass rounded-2xl p-3.5 text-xs space-y-1.5">
+      <div class="font-black text-emerald-300">🔔 سجل الدخول والخروج:</div>
+      <div id="presenceLogBox" class="flex flex-wrap gap-2"></div>
     </div>
 
     <!-- واجهة الضيف -->
     <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-8 text-center max-w-2xl mx-auto">
-      <h2 class="text-2xl font-black text-cyan-300 mb-2">بانتظار المضيف لبدء اللعبة</h2>
-      <p class="text-slate-400 text-sm mb-5">اختر فريقك الآن — يظهر فوراً في القائمة.</p>
+      <h2 class="text-2xl font-black text-cyan-300 mb-2">تم الدخول إلى الغرفة</h2>
+      <p class="text-slate-400 text-sm mb-5">اللعبة المختارة من المضيف جاهزة — اختر فريقك وانتظر ضغط «بدء اللعبة».</p>
       <div class="flex justify-center gap-3 mb-3">
-        <button type="button" id="guestBtnBlue" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔵 الفريق الأزرق</button>
-        <button type="button" id="guestBtnRed" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔴 الفريق الأحمر</button>
+        <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔵 الفريق الأزرق</button>
+        <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-6 py-3 rounded-xl font-black text-sm cursor-pointer">🔴 الفريق الأحمر</button>
       </div>
       <div id="guestMyTeamBadge" class="text-xs font-bold text-cyan-300"></div>
     </div>
 
     <!-- واجهة المضيف -->
     <div id="hostSetupBox" class="hidden-el glass rounded-3xl p-6 space-y-5">
-      <div class="grid md:grid-cols-2 gap-4">
+      <div class="grid md:grid-cols-3 gap-4">
         <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-4 space-y-3">
-          <h3 class="font-black text-white">أسماء الفرق</h3>
+          <h3 class="font-black text-white">1. اختيار اللعبة</h3>
+          <select id="hostGameSelect" onchange="hostChangeGame(this.value)" class="w-full bg-slate-950 border border-purple-500/40 rounded-xl px-3 py-2.5 text-sm font-bold">
+            <option value="codenames">🕵️ كود نيمز</option>
+            <option value="sienjeem">🧠 سين جيم</option>
+            <option value="barzkarz">🎭 برز كرز</option>
+            <option value="truthdare">🔥 صراحة أو تحدي</option>
+          </select>
           <input id="team1NameInput" type="text" value="الفريق الأزرق" oninput="updateTeamNames()" class="w-full bg-slate-950 border border-blue-500/40 rounded-xl px-3 py-2 text-sm" />
           <input id="team2NameInput" type="text" value="الفريق الأحمر" oninput="updateTeamNames()" class="w-full bg-slate-950 border border-rose-500/40 rounded-xl px-3 py-2 text-sm" />
         </div>
-        <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-4">
-          <h3 class="font-black text-white mb-2">اللاعبون وتعيين الفرق</h3>
-          <div id="lobbyPlayersList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+
+        <div class="md:col-span-2 bg-slate-900/70 border border-slate-700 rounded-2xl p-4">
+          <h3 class="font-black text-white mb-2">2. اللاعبون في الغرفة وتعيين الفرق</h3>
+          <div id="lobbyPlayersList" class="space-y-2 max-h-52 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -155,7 +193,7 @@
           <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">أنا الأزرق</button>
           <button type="button" onclick="pickTeam('red')" class="bg-rose-600 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">أنا الأحمر</button>
         </div>
-        <button type="button" onclick="hostStartCodenames()" class="neon-btn px-8 py-3 rounded-2xl font-black text-base cursor-pointer">▶️ بدء كود نيمز للجميع</button>
+        <button type="button" onclick="hostStartGame()" class="neon-btn px-8 py-3 rounded-2xl font-black text-base cursor-pointer">▶️ بدء اللعبة الآن</button>
       </div>
     </div>
   </div>
@@ -164,12 +202,13 @@
   <div id="gameScreen" class="max-w-7xl mx-auto hidden-el space-y-4">
     <header class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="text-2xl font-black text-cyan-300">🕵️ كود نيمز</span>
+        <span id="activeGameTitle" class="text-2xl font-black text-cyan-300">اللعبة</span>
         <span id="gamePlayersCountBadge" class="bg-slate-800 px-3 py-1 rounded-full text-xs font-bold"></span>
       </div>
       <div class="flex gap-2">
         <button type="button" id="hostRestartBtn" onclick="initCodenamesData();saveRoom();renderScreen();" class="bg-emerald-600 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 جولة جديدة</button>
         <button type="button" id="hostEndGameBtn" onclick="endGameToLobby()" class="bg-rose-600 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">⏹️ إنهاء اللعبة</button>
+        <button type="button" onclick="leaveRoom()" class="bg-slate-700 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">خروج</button>
       </div>
     </header>
 
@@ -189,7 +228,7 @@
       </div>
 
       <div class="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4">
-        <div class="text-xs text-cyan-400 font-bold">الهنت الظاهر للجميع (الأزرق والأحمر)</div>
+        <div class="text-xs text-cyan-400 font-bold">الهنت الظاهر للجميع</div>
         <div id="cnCurrentHintDisplay" class="text-xl font-black text-white mt-1">بانتظار ضغط «هنت من ذكاء اصطناعي» لصاحب الدور</div>
       </div>
 
@@ -198,9 +237,17 @@
   </div>
 
   <script>
-    const ROOM_PREFIX = 'wanasah_v9_';
+    const ROOM_PREFIX = 'wanasah_room_v10_';
+    const REGISTRY_KEY = 'wanasah_rooms_registry_v10';
     let channel = null;
-    try { channel = new BroadcastChannel('wanasah_v9_channel'); } catch (e) {}
+    try { channel = new BroadcastChannel('wanasah_channel_v10'); } catch (e) {}
+
+    const GAME_LABELS = {
+      codenames: '🕵️ كود نيمز',
+      sienjeem: '🧠 سين جيم',
+      barzkarz: '🎭 برز كرز',
+      truthdare: '🔥 صراحة أو تحدي'
+    };
 
     const CN_WORDS = [
       'ثمن','بلورة','صامولة','لحن','شعرة','شاهد','خطاب','صيف','عصير','دقيقة',
@@ -210,24 +257,19 @@
     ];
 
     const AI_BANK = {
-      blue: [
-        { word: 'سماء', num: 2 },
-        { word: 'بحار', num: 2 },
-        { word: 'رحلة', num: 3 }
-      ],
-      red: [
-        { word: 'نار', num: 2 },
-        { word: 'سرعة', num: 2 },
-        { word: 'مغامرة', num: 3 }
-      ]
+      blue: [{ word: 'سماء', num: 2 }, { word: 'بحار', num: 2 }, { word: 'رحلة', num: 3 }],
+      red: [{ word: 'نار', num: 2 }, { word: 'سرعة', num: 2 }, { word: 'مغامرة', num: 3 }]
     };
 
     let state = {
       roomCode: '',
+      roomTitle: '',
+      isPrivate: false,
       updatedAt: 0,
       me: null,
       players: [],
-      joinLog: [],
+      presenceLog: [],
+      selectedGame: 'codenames',
       activeGame: null,
       team1Name: 'الفريق الأزرق',
       team2Name: 'الفريق الأحمر',
@@ -240,12 +282,60 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden-el');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden-el'), 2600);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden-el'), 2600);
     }
 
-    function genId(n = 8) {
-      return Math.random().toString(36).substring(2, 2 + n).toUpperCase();
+    function genCode(n = 6) { return Math.random().toString(36).substring(2, 2 + n).toUpperCase(); }
+    function nowTime() { return new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }); }
+
+    function pushPresence(text) {
+      state.presenceLog = [{ text, time: nowTime() }, ...(state.presenceLog || [])].slice(0, 8);
+    }
+
+    function loadRegistry() {
+      try { return JSON.parse(localStorage.getItem(REGISTRY_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function updateRegistry() {
+      if (!state.roomCode) return;
+      const reg = loadRegistry();
+      if (state.isPrivate) {
+        delete reg[state.roomCode];
+      } else {
+        reg[state.roomCode] = {
+          roomCode: state.roomCode,
+          roomTitle: state.roomTitle,
+          selectedGame: state.selectedGame,
+          activeGame: state.activeGame,
+          playersCount: state.players.length,
+          updatedAt: state.updatedAt
+        };
+      }
+      try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(reg)); } catch (e) {}
+    }
+
+    function renderRoomsList() {
+      const grid = document.getElementById('roomsListGrid');
+      if (!grid) return;
+      const reg = loadRegistry();
+      const rooms = Object.values(reg).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      if (!rooms.length) {
+        grid.innerHTML = '<div class="col-span-full text-sm text-slate-400 bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-center">لا توجد غرف عامة مفتوحة حالياً — أنشئ غرفة من الأعلى.</div>';
+        return;
+      }
+      grid.innerHTML = rooms.map(r => `
+        <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-black text-white">${r.roomTitle || 'غرفة'}</span>
+              <span class="text-[11px] bg-slate-800 px-2 py-0.5 rounded-full text-cyan-300">${r.playersCount || 0} لاعب</span>
+            </div>
+            <div class="text-xs text-purple-300 font-bold">${GAME_LABELS[r.selectedGame] || 'كود نيمز'} • ${r.activeGame ? 'جارية' : 'في الانتظار'}</div>
+          </div>
+          <button type="button" onclick="joinListedRoom('${r.roomCode}')" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2 rounded-xl text-xs font-black cursor-pointer">دخول الغرفة</button>
+        </div>
+      `).join('');
     }
 
     function mergePlayers(localList, remoteList) {
@@ -261,64 +351,67 @@
     function saveRoom() {
       if (!state.roomCode) return;
       state.updatedAt = Date.now();
-      const payload = JSON.stringify(state);
-      try { localStorage.setItem(ROOM_PREFIX + state.roomCode, payload); } catch (e) {}
-      try { window.history.replaceState(null, '', `#room=${state.roomCode}`); } catch (e) {}
+      try { localStorage.setItem(ROOM_PREFIX + state.roomCode, JSON.stringify(state)); } catch (e) {}
+      updateRegistry();
+      renderRoomsList();
       if (channel) {
-        try { channel.postMessage({ type: 'SYNC_V9', roomCode: state.roomCode, data: state }); } catch (e) {}
+        try { channel.postMessage({ type: 'SYNC_V10', roomCode: state.roomCode, data: state }); } catch (e) {}
       }
     }
 
     function applyRemoteState(remote) {
       if (!remote || !state.me || remote.roomCode !== state.roomCode) return;
+      const prevIds = new Set(state.players.map(p => p.id));
       const mergedPlayers = mergePlayers(state.players, remote.players);
+      mergedPlayers.forEach(p => {
+        if (!prevIds.has(p.id) && p.id !== state.me.id) toast(`🔔 دخل ${p.name} الغرفة`);
+      });
       const myUpdated = mergedPlayers.find(p => p.id === state.me.id) || state.me;
-
-      state = {
-        ...remote,
-        players: mergedPlayers,
-        me: myUpdated,
-        team1Name: remote.team1Name || state.team1Name,
-        team2Name: remote.team2Name || state.team2Name
-      };
+      state = { ...remote, players: mergedPlayers, me: myUpdated };
       renderScreen();
     }
 
     window.addEventListener('storage', (e) => {
-      if (!state.roomCode || e.key !== ROOM_PREFIX + state.roomCode || !e.newValue) return;
-      try { applyRemoteState(JSON.parse(e.newValue)); } catch (err) {}
+      if (e.key === REGISTRY_KEY) renderRoomsList();
+      if (state.roomCode && e.key === ROOM_PREFIX + state.roomCode && e.newValue) {
+        try { applyRemoteState(JSON.parse(e.newValue)); } catch (err) {}
+      }
     });
 
     if (channel) {
       channel.onmessage = (e) => {
-        if (e.data && e.data.type === 'SYNC_V9') applyRemoteState(e.data.data);
+        if (e.data && e.data.type === 'SYNC_V10') applyRemoteState(e.data.data);
       };
     }
 
-    // استطلاع خفيف لنفس المتصفح لضمان عدم تفويت أي تحديث
     setInterval(() => {
-      if (!state.roomCode || !state.me) return;
+      if (!state.roomCode || !state.me) { renderRoomsList(); return; }
       try {
         const raw = localStorage.getItem(ROOM_PREFIX + state.roomCode);
         if (!raw) return;
         const remote = JSON.parse(raw);
-        if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
-          applyRemoteState(remote);
-        }
+        if ((remote.updatedAt || 0) > (state.updatedAt || 0)) applyRemoteState(remote);
       } catch (e) {}
     }, 800);
 
     function createRoom() {
       const name = (document.getElementById('playerNameInput').value || '').trim();
       if (!name) return toast('اكتب اسمك أولاً');
-      const code = ((document.getElementById('createRoomCode').value || '').trim() || genId(5)).toUpperCase();
-      const me = { id: genId(8), name, isHost: true, team: 'blue', updatedAt: Date.now() };
+      const title = (document.getElementById('roomTitleInput').value || '').trim() || `غرفة ${name}`;
+      const isPrivate = !!document.getElementById('roomPrivateToggle').checked;
+      const selectedGame = document.getElementById('createGameSelect').value || 'codenames';
+      const code = genCode(6);
+      const me = { id: genCode(8), name, isHost: true, team: 'blue', updatedAt: Date.now() };
+
       state = {
         roomCode: code,
+        roomTitle: title,
+        isPrivate,
         updatedAt: Date.now(),
         me,
         players: [me],
-        joinLog: [`دخل ${name} (المضيف)`],
+        presenceLog: [{ text: `دخل ${name} (المضيف)`, time: nowTime() }],
+        selectedGame,
         activeGame: null,
         team1Name: 'الفريق الأزرق',
         team2Name: 'الفريق الأحمر',
@@ -329,64 +422,60 @@
       initCodenamesData();
       saveRoom();
       renderScreen();
+      toast(isPrivate ? `تم إنشاء غرفة خاصة — كودها: ${code}` : `تم إنشاء غرفة ${title}`);
     }
 
-    function joinRoom() {
+    function joinListedRoom(code) {
+      const name = (document.getElementById('playerNameInput').value || '').trim();
+      if (!name) return toast('اكتب اسمك أولاً قبل دخول الغرفة');
+      enterExistingRoom(code, name, false);
+    }
+
+    function joinPrivateRoom() {
       const name = (document.getElementById('playerNameInput').value || '').trim();
       if (!name) return toast('اكتب اسمك أولاً');
-      const code = (document.getElementById('joinRoomCode').value || '').trim().toUpperCase();
-      if (!code) return toast('أدخل رمز الغرفة');
+      const code = (document.getElementById('privateCodeInput').value || '').trim().toUpperCase();
+      if (!code) return toast('أدخل كود الغرفة الخاصة');
+      enterExistingRoom(code, name, true);
+    }
 
+    function enterExistingRoom(code, name, mustExist) {
       let remote = null;
       try { remote = JSON.parse(localStorage.getItem(ROOM_PREFIX + code) || 'null'); } catch (e) {}
+      if (!remote && mustExist) return toast('الكود غير صحيح أو الغرفة غير موجودة');
+      if (!remote) return toast('الغرفة غير متاحة');
 
-      const me = { id: genId(8), name, isHost: false, team: 'red', updatedAt: Date.now() };
-      if (remote) {
-        const players = mergePlayers([me], remote.players);
-        const joinLog = [...(remote.joinLog || []), `دخل ${name}`].slice(-6);
-        state = { ...remote, roomCode: code, me, players, joinLog };
-      } else {
-        state = { ...state, roomCode: code, me, players: [me], joinLog: [`دخل ${name}`], activeGame: null };
-        initCodenamesData();
-      }
+      const me = { id: genCode(8), name, isHost: false, team: 'red', updatedAt: Date.now() };
+      const players = mergePlayers([me], remote.players);
+      const presenceLog = [{ text: `دخل ${name}`, time: nowTime() }, ...(remote.presenceLog || [])].slice(0, 8);
+      state = { ...remote, roomCode: code, me, players, presenceLog };
       saveRoom();
-      toast(`تم الانضمام — دخل ${name}`);
       renderScreen();
     }
 
-    function leaveAll() {
+    function leaveRoom() {
+      if (state.roomCode && state.me) {
+        state.players = state.players.filter(p => p.id !== state.me.id);
+        pushPresence(`طلع ${state.me.name}`);
+        saveRoom();
+      }
       state.roomCode = '';
       state.me = null;
       document.getElementById('entryScreen').classList.remove('hidden-el');
       document.getElementById('sharedTeamsWrapper').classList.add('hidden-el');
       document.getElementById('lobbyScreen').classList.add('hidden-el');
       document.getElementById('gameScreen').classList.add('hidden-el');
+      renderRoomsList();
     }
 
-    function copyInviteLink() {
-      const base = (window.location.href || '').split('#')[0];
-      if (navigator.clipboard) navigator.clipboard.writeText(`${base}#room=${state.roomCode}`).catch(() => {});
-      toast('تم نسخ رابط الغرفة');
+    function copyRoomCode() {
+      if (navigator.clipboard) navigator.clipboard.writeText(state.roomCode).catch(() => {});
+      toast(`تم نسخ الكود: ${state.roomCode}`);
     }
 
-    function pickTeam(team) {
-      if (!state.me) return;
-      const now = Date.now();
-      state.me = { ...state.me, team, updatedAt: now };
-      const exists = state.players.some(p => p.id === state.me.id);
-      state.players = exists
-        ? state.players.map(p => p.id === state.me.id ? state.me : p)
-        : [...state.players, state.me];
-      saveRoom();
-      renderScreen();
-      toast(`تم اختيار ${team === 'blue' ? state.team1Name : state.team2Name}`);
-    }
-
-    function hostSetPlayerTeam(playerId, team) {
+    function hostChangeGame(gameKey) {
       if (!state.me || !state.me.isHost) return;
-      const now = Date.now();
-      state.players = state.players.map(p => p.id === playerId ? { ...p, team, updatedAt: now } : p);
-      if (state.me.id === playerId) state.me = { ...state.me, team, updatedAt: now };
+      state.selectedGame = gameKey;
       saveRoom();
       renderScreen();
     }
@@ -398,9 +487,27 @@
       renderMiniTeamsRoster();
     }
 
-    function hostStartCodenames() {
-      state.activeGame = 'codenames';
-      if (!state.cnWords.length) initCodenamesData();
+    function pickTeam(team) {
+      if (!state.me) return;
+      const now = Date.now();
+      state.me = { ...state.me, team, updatedAt: now };
+      state.players = mergePlayers([state.me], state.players);
+      saveRoom();
+      renderScreen();
+    }
+
+    function hostSetPlayerTeam(playerId, team) {
+      if (!state.me || !state.me.isHost) return;
+      const now = Date.now();
+      state.players = state.players.map(p => p.id === playerId ? { ...p, team, updatedAt: now } : p);
+      if (state.me.id === playerId) state.me = { ...state.me, team, updatedAt: now };
+      saveRoom();
+      renderScreen();
+    }
+
+    function hostStartGame() {
+      state.activeGame = state.selectedGame;
+      if (state.activeGame === 'codenames' && !state.cnWords.length) initCodenamesData();
       saveRoom();
       renderScreen();
     }
@@ -420,20 +527,12 @@
     }
 
     function requestTurnAiHint() {
-      if (!state.me || state.me.team !== state.cnTurn) {
-        return toast('هذا الزر يظهر ويشتغل فقط لصاحب الدور الحالي');
-      }
+      if (!state.me || state.me.team !== state.cnTurn) return toast('هذا الزر لصاحب الدور فقط');
       const pool = AI_BANK[state.cnTurn] || AI_BANK.blue;
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      state.cnHint = {
-        team: state.cnTurn,
-        word: pick.word,
-        num: pick.num,
-        by: state.me.name
-      };
+      state.cnHint = { team: state.cnTurn, word: pick.word, num: pick.num, by: state.me.name };
       saveRoom();
       renderScreen();
-      toast('تم إرسال الهنت من الذكاء الاصطناعي للجميع');
     }
 
     function cnClickCard(i) {
@@ -471,23 +570,28 @@
     }
 
     function renderScreen() {
-      if (!state.me || !state.roomCode) return;
+      if (!state.me || !state.roomCode) { renderRoomsList(); return; }
       document.getElementById('entryScreen').classList.add('hidden-el');
       document.getElementById('sharedTeamsWrapper').classList.remove('hidden-el');
-      document.getElementById('joinFeedText').textContent = (state.joinLog || []).join(' • ');
       renderMiniTeamsRoster();
+
+      document.getElementById('presenceLogBox').innerHTML = (state.presenceLog || [])
+        .map(item => `<span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-slate-200">${item.text} <span class="text-slate-400">(${item.time})</span></span>`)
+        .join('');
 
       const isHost = !!state.me.isHost;
 
-      if (state.activeGame !== 'codenames') {
+      if (!state.activeGame) {
         document.getElementById('gameScreen').classList.add('hidden-el');
         document.getElementById('lobbyScreen').classList.remove('hidden-el');
-        document.getElementById('lobbyRoomBadge').textContent = `رمز الغرفة: ${state.roomCode}`;
+        document.getElementById('lobbyRoomTitle').textContent = state.roomTitle || 'الغرفة';
+        document.getElementById('lobbyRoomBadge').textContent = `${state.isPrivate ? '🔒 خاصة' : '🌐 عامة'} • كود: ${state.roomCode}`;
+        document.getElementById('lobbyGameBadge').textContent = `اللعبة: ${GAME_LABELS[state.selectedGame] || 'كود نيمز'}`;
+
         document.getElementById('hostSetupBox').classList.toggle('hidden-el', !isHost);
         document.getElementById('guestWaitingBox').classList.toggle('hidden-el', isHost);
-
-        const myTeamName = state.me.team === 'blue' ? state.team1Name : state.team2Name;
-        document.getElementById('guestMyTeamBadge').textContent = `فريقك الحالي: ${myTeamName}`;
+        document.getElementById('hostGameSelect').value = state.selectedGame;
+        document.getElementById('guestMyTeamBadge').textContent = `فريقك الحالي: ${state.me.team === 'blue' ? state.team1Name : state.team2Name}`;
 
         document.getElementById('lobbyPlayersList').innerHTML = state.players.map(p => {
           const isBlue = p.team === 'blue';
@@ -507,6 +611,7 @@
 
       document.getElementById('lobbyScreen').classList.add('hidden-el');
       document.getElementById('gameScreen').classList.remove('hidden-el');
+      document.getElementById('activeGameTitle').textContent = GAME_LABELS[state.activeGame] || 'اللعبة';
       document.getElementById('gamePlayersCountBadge').textContent = `اللاعبون: ${state.players.length}`;
       document.getElementById('hostRestartBtn').classList.toggle('hidden-el', !isHost);
       document.getElementById('hostEndGameBtn').classList.toggle('hidden-el', !isHost);
@@ -515,10 +620,7 @@
       document.getElementById('cnTurnBanner').textContent = `الدور على: ${turnTeamName}`;
       document.getElementById('cnBlueLeftBadge').textContent = `${state.team1Name}: ${state.cnWords.filter(c => !c.revealed && c.role === 'blue').length}`;
       document.getElementById('cnRedLeftBadge').textContent = `${state.team2Name}: ${state.cnWords.filter(c => !c.revealed && c.role === 'red').length}`;
-
-      // يظهر الزر فقط لصاحب الدور الحالي
-      const aiBtn = document.getElementById('aiHintTurnBtn');
-      aiBtn.classList.toggle('hidden-el', state.me.team !== state.cnTurn);
+      document.getElementById('aiHintTurnBtn').classList.toggle('hidden-el', state.me.team !== state.cnTurn);
 
       document.getElementById('cnCurrentHintDisplay').textContent = state.cnHint
         ? `🤖 «${state.cnHint.word}» (${state.cnHint.num}) — فريق ${state.cnHint.team === 'blue' ? state.team1Name : state.team2Name}`
@@ -530,12 +632,7 @@
       }).join('');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const h = new URLSearchParams((window.location.hash || '').replace('#', ''));
-        if (h.get('room')) document.getElementById('joinRoomCode').value = h.get('room');
-      } catch (e) {}
-    });
+    window.addEventListener('DOMContentLoaded', renderRoomsList);
   </script>
 </body>
 </html>
