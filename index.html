@@ -83,7 +83,7 @@
       <h1 class="text-4xl md:text-6xl font-black bg-gradient-to-l from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-3">
         منصة الوناسة والطفش
       </h1>
-      <p class="text-slate-300 text-base md:text-lg">كود نيمز بقائد بشري • سين جيم حتى 6 فئات • برز كرز • صراحة أو تحدي</p>
+      <p class="text-slate-300 text-base md:text-lg">كود نيمز بقائد بشري أو AI • سين جيم • برز كرز • صراحة أو تحدي</p>
     </div>
 
     <div class="glass rounded-3xl p-6 md:p-8 shadow-2xl">
@@ -97,7 +97,7 @@
         <div class="bg-slate-900/70 border border-purple-500/40 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <h2 class="text-xl font-black text-purple-300 mb-2">🚀 إنشاء غرفة (مضيف)</h2>
-            <p class="text-slate-400 text-sm mb-4">أنشئ غرفة، اختر اللعبة وفئات سين جيم (حتى 6 فئات)، وسمّ الفرق.</p>
+            <p class="text-slate-400 text-sm mb-4">أنشئ غرفة وشارك رابطها أو رمزها مع أخوياك.</p>
             <input id="createRoomCode" type="text" placeholder="رمز الغرفة (اختياري)"
               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm mb-3 uppercase" />
           </div>
@@ -107,7 +107,7 @@
         <div class="bg-slate-900/70 border border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <h2 class="text-xl font-black text-cyan-300 mb-2">🎮 انضمام بالرمز أو الرابط</h2>
-            <p class="text-slate-400 text-sm mb-4">ادخل غرفة المضيف وانتظر حتى يبدأ اللعبة.</p>
+            <p class="text-slate-400 text-sm mb-4">ادخل غرفة المضيف فوراً وتابع إشعارات الدخول.</p>
             <input id="joinRoomCode" type="text" placeholder="رمز الغرفة..."
               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none text-sm mb-3 uppercase" />
           </div>
@@ -131,15 +131,22 @@
       </div>
     </header>
 
+    <!-- سجل دخول اللاعبين -->
+    <div id="joinFeedBox" class="glass rounded-2xl px-4 py-2.5 mb-4 text-xs text-emerald-300 font-bold flex flex-wrap items-center gap-2">
+      <span>🔔 سجل الغرفة:</span>
+      <span id="joinFeedText" class="text-slate-200">جاهز لاستقبال اللاعبين</span>
+    </div>
+
     <!-- عرض الضيف -->
-    <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-10 text-center max-w-2xl mx-auto mt-10">
+    <div id="guestWaitingBox" class="hidden-el glass rounded-3xl p-10 text-center max-w-2xl mx-auto mt-6">
       <div class="text-5xl mb-4 animate-pulse">⏳</div>
       <h2 id="guestWaitTitle" class="text-2xl md:text-3xl font-black text-cyan-300 mb-3">بانتظار المضيف سوف يختار اللعبة والأدوار</h2>
-      <p class="text-slate-400 text-sm mb-6">خلك في الصفحة، أول ما يضغط المضيف «بدء اللعبة» راح يدخلك تلقائياً على اللعبة!</p>
-      <div class="flex justify-center gap-3 flex-wrap">
+      <p class="text-slate-400 text-sm mb-6">تقدر تختار فريقك الحين، وأول ما يبدأ المضيف بتدخل معه تلقائياً.</p>
+      <div class="flex justify-center gap-3 flex-wrap mb-4">
         <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔵 انضم للفريق الأول</button>
         <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">🔴 انضم للفريق الثاني</button>
       </div>
+      <div id="guestPlayersList" class="text-xs text-slate-300 flex flex-wrap justify-center gap-2"></div>
     </div>
 
     <!-- عرض المضيف -->
@@ -150,17 +157,17 @@
           <button type="button" onclick="selectGame('codenames')" id="gcard-codenames" class="game-card p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-950/50 text-right cursor-pointer">
             <div class="text-2xl mb-1">🕵️</div>
             <div class="font-black text-white">كود نيمز</div>
-            <div class="text-xs text-slate-300">قائد هنتات بشري + ورق أسود</div>
+            <div class="text-xs text-slate-300">قائد بشري أو AI لكل فريق</div>
           </button>
           <button type="button" onclick="selectGame('sienjeem')" id="gcard-sienjeem" class="game-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 text-right cursor-pointer">
             <div class="text-2xl mb-1">🧠</div>
             <div class="font-black text-white">سين جيم</div>
-            <div class="text-xs text-slate-300">اختر حتى 6 فئات (200/400/600)</div>
+            <div class="text-xs text-slate-300">حتى 6 فئات (200/400/600)</div>
           </button>
           <button type="button" onclick="selectGame('barzkarz')" id="gcard-barzkarz" class="game-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 text-right cursor-pointer">
             <div class="text-2xl mb-1">🎭</div>
             <div class="font-black text-white">لعبة برز كرز</div>
-            <div class="text-xs text-slate-300">كل واحد يشوف دوره باسمه</div>
+            <div class="text-xs text-slate-300">أدوار سرية لكل لاعب</div>
           </button>
           <button type="button" onclick="selectGame('truthdare')" id="gcard-truthdare" class="game-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 text-right cursor-pointer">
             <div class="text-2xl mb-1">🔥</div>
@@ -170,14 +177,35 @@
         </div>
       </div>
 
-      <!-- اختيار فئات سين جيم (الحد الأقصى 6 فئات) -->
+      <!-- إعداد قادة الذكاء الاصطناعي لكود نيمز -->
+      <div id="cnAiSetupBox" class="glass rounded-3xl p-6 border-cyan-500/40">
+        <h2 class="text-lg font-black text-cyan-300 mb-3">🤖 قادة الذكاء الاصطناعي (AI Spymasters)</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center justify-between bg-slate-900/80 border border-blue-500/40 rounded-2xl p-4 cursor-pointer">
+            <div>
+              <div class="font-black text-blue-300">قائد AI للفريق الأول</div>
+              <div class="text-xs text-slate-400">يعطي هنتات تلقائية ويمنع القائد البشري للفريق الأول</div>
+            </div>
+            <input id="aiBlueToggle" type="checkbox" onchange="toggleAiSpymaster('blue', this.checked)" class="w-5 h-5 accent-cyan-400" />
+          </label>
+          <label class="flex items-center justify-between bg-slate-900/80 border border-rose-500/40 rounded-2xl p-4 cursor-pointer">
+            <div>
+              <div class="font-black text-rose-300">قائد AI للفريق الثاني</div>
+              <div class="text-xs text-slate-400">يعطي هنتات تلقائية ويمنع القائد البشري للفريق الثاني</div>
+            </div>
+            <input id="aiRedToggle" type="checkbox" onchange="toggleAiSpymaster('red', this.checked)" class="w-5 h-5 accent-rose-400" />
+          </label>
+        </div>
+      </div>
+
+      <!-- اختيار فئات سين جيم -->
       <div id="sjCategoryPickerBox" class="glass rounded-3xl p-6 hidden-el">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-xl font-black text-orange-400">🎯 اختر فئات سين جيم (الحد المسموح: 6 فئات)</h2>
           <span id="sjSelectedCount" class="bg-orange-500/20 border border-orange-400/70 text-orange-200 px-3 py-1 rounded-full text-xs font-black">المختار: 0 / 6</span>
         </div>
         <div id="sjSectionFilters" class="flex flex-wrap gap-2 mb-4"></div>
-        <div id="sjPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 max-h-[520px] overflow-y-auto p-1"></div>
+        <div id="sjPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 max-h-[420px] overflow-y-auto p-1"></div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4">
@@ -192,7 +220,7 @@
         </div>
 
         <div class="glass rounded-3xl p-6">
-          <h2 class="text-lg font-black text-white mb-3">3️⃣ اللاعبين وقادة الهنتات</h2>
+          <h2 class="text-lg font-black text-white mb-3">3️⃣ اللاعبين في الغرفة</h2>
           <div id="lobbyPlayersList" class="space-y-2 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
@@ -212,9 +240,10 @@
       <div class="flex flex-wrap items-center gap-3">
         <span id="activeGameTitle" class="text-2xl font-black text-cyan-300">اللعبة</span>
         <span class="neon-badge px-3 py-1 rounded-full text-xs font-extrabold text-cyan-200">👑 مسؤول اللعبة: عمار الحربي</span>
+        <span id="gamePlayersCountBadge" class="bg-slate-800 border border-slate-600 px-3 py-1 rounded-full text-xs font-bold"></span>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="hostRestartBtn" onclick="restartCurrentGame()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">🔄 استكمال / جولة جديدة</button>
+        <button type="button" id="hostRestartBtn" onclick="restartCurrentGame()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">🔄 جولة جديدة</button>
         <button type="button" id="hostEndGameBtn" onclick="endGameToLobby()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">⏹️ إنهاء اللعبة</button>
       </div>
     </header>
@@ -230,7 +259,8 @@
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="pickTeam('blue')" class="bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">الفريق الأول 🔵</button>
           <button type="button" onclick="pickTeam('red')" class="bg-rose-600 hover:bg-rose-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">الفريق الثاني 🔴</button>
-          <button type="button" onclick="becomeSpymaster()" class="bg-purple-600 hover:bg-purple-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🕵️ صِر قائد الهنتات</button>
+          <button type="button" id="becomeSpyBtn" onclick="becomeSpymaster()" class="bg-purple-600 hover:bg-purple-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🕵️ صِر قائد الهنتات</button>
+          <button type="button" onclick="triggerAiHintNow()" class="bg-cyan-600 hover:bg-cyan-500 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🤖 هنت AI للدور الحالي</button>
           <button type="button" onclick="cnEndTurn()" class="bg-amber-600 hover:bg-amber-500 px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">⏭️ إنهاء الدور</button>
           <button type="button" id="cnAdminRevealBtn" onclick="cnToggleReveal()" class="admin-glow px-3 py-2 rounded-xl text-xs font-bold hidden-el cursor-pointer">👁️ كشف الألوان</button>
         </div>
@@ -240,11 +270,11 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-xs text-cyan-400 font-bold">الهنت الحالي</div>
-            <div id="cnCurrentHintDisplay" class="text-lg font-black text-white">لا يوجد هنت بعد — القائد يكتب هنت ورقم</div>
+            <div id="cnCurrentHintDisplay" class="text-lg font-black text-white">لا يوجد هنت بعد</div>
           </div>
           <div id="cnSpyNames" class="text-xs text-amber-300 font-bold"></div>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div id="cnHumanHintBar" class="flex flex-wrap gap-2">
           <input id="cnHintWordInput" type="text" placeholder="اكتب الهنت (كلمة واحدة)..." class="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
           <input id="cnHintNumInput" type="number" min="1" max="9" value="2" class="w-20 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none text-center" />
           <button type="button" onclick="sendHumanHint()" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2 rounded-xl text-sm font-extrabold cursor-pointer">إرسال الهنت</button>
@@ -260,50 +290,23 @@
         <div class="glass rounded-2xl p-4 text-center border-blue-500/50">
           <div id="sjTeam1Title" class="text-sm font-bold text-blue-300">الفريق الأزرق</div>
           <div id="sjScore1" class="text-4xl font-black text-white my-1">0</div>
-          <div class="flex justify-center gap-2">
-            <button type="button" onclick="sjAddScore(1, 200)" class="bg-blue-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">+200</button>
-            <button type="button" onclick="sjAddScore(1, -200)" class="bg-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">-200</button>
-          </div>
         </div>
         <div class="glass rounded-2xl p-4 text-center border-rose-500/50">
           <div id="sjTeam2Title" class="text-sm font-bold text-rose-300">الفريق الأحمر</div>
           <div id="sjScore2" class="text-4xl font-black text-white my-1">0</div>
-          <div class="flex justify-center gap-2">
-            <button type="button" onclick="sjAddScore(2, 200)" class="bg-rose-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">+200</button>
-            <button type="button" onclick="sjAddScore(2, -200)" class="bg-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">-200</button>
-          </div>
         </div>
       </div>
-
       <div id="sjCategoriesBoard" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <div id="sjQuestionModal" class="fixed inset-0 z-50 hidden-el bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass border-cyan-400/60 border-2 rounded-3xl p-6 md:p-8 max-w-xl w-full text-center">
-          <div id="sjModalMeta" class="text-xs font-bold text-cyan-300 mb-2"></div>
-          <div id="sjModalQ" class="text-2xl font-black text-white mb-5"></div>
-          <div id="sjModalA" class="text-lg font-extrabold text-emerald-400 mb-6 hidden-el bg-emerald-950/50 p-3 rounded-xl border border-emerald-500/40"></div>
-          <div class="flex flex-wrap justify-center gap-2">
-            <button type="button" onclick="document.getElementById('sjModalA').classList.remove('hidden-el')" class="bg-amber-600 hover:bg-amber-500 px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">إظهار الإجابة</button>
-            <button type="button" onclick="sjAwardAndClose(1)" class="bg-blue-600 hover:bg-blue-500 px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer">نقاط للفريق 1</button>
-            <button type="button" onclick="sjAwardAndClose(2)" class="bg-rose-600 hover:bg-rose-500 px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer">نقاط للفريق 2</button>
-            <button type="button" onclick="document.getElementById('sjQuestionModal').classList.add('hidden-el')" class="bg-slate-700 px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer">إغلاق</button>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <!-- لعبة برز كرز -->
+    <!-- برز كرز -->
     <div id="view-barzkarz" class="hidden-el glass rounded-3xl p-6 max-w-2xl mx-auto text-center">
       <h2 class="text-3xl font-black text-purple-300 mb-2">🎭 لعبة برز كرز</h2>
-      <p class="text-slate-400 text-sm mb-6">كل لاعب يشوف دوره في جهازه باسمه فقط.</p>
       <div class="bg-slate-900/90 border border-purple-500/40 rounded-2xl p-6 mb-5">
         <div class="text-xs text-slate-400 mb-1">بطاقتك الخاصة يا <span id="bkMyName" class="text-cyan-300 font-bold"></span>:</div>
         <div id="bkMyRoleBox" class="text-2xl font-black text-white min-h-[70px] flex items-center justify-center">اضغط الزر لإظهار دورك السري</div>
       </div>
-      <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" onclick="bkToggleMyRole()" class="neon-btn px-6 py-3 rounded-xl font-extrabold cursor-pointer">👁️ إظهار / إخفاء دوري</button>
-        <button type="button" onclick="bkNewRound()" class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-xl font-bold cursor-pointer">🎲 سالفة ودور جديد</button>
-      </div>
+      <button type="button" onclick="bkToggleMyRole()" class="neon-btn px-6 py-3 rounded-xl font-extrabold cursor-pointer">👁️ إظهار / إخفاء دوري</button>
     </div>
 
     <!-- صراحة أو تحدي -->
@@ -313,178 +316,62 @@
         <div class="text-xs text-amber-300 font-bold">الدور الحالي على:</div>
         <div id="tdTurnPlayer" class="text-3xl font-black text-white mt-1">-</div>
       </div>
-      <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-6 mb-5 min-h-[110px] flex items-center justify-center">
-        <div id="tdText" class="text-xl font-bold text-cyan-200">اختر «صراحة» أو «تحدي»!</div>
-      </div>
+      <div id="tdText" class="bg-slate-900/80 border border-slate-700 rounded-2xl p-6 mb-5 min-h-[110px] flex items-center justify-center text-xl font-bold text-cyan-200">اختر «صراحة» أو «تحدي»!</div>
       <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" onclick="tdPick('truth')" class="bg-blue-600 hover:bg-blue-500 px-7 py-3 rounded-xl font-extrabold text-base cursor-pointer">صراحة</button>
-        <button type="button" onclick="tdPick('dare')" class="bg-rose-600 hover:bg-rose-500 px-7 py-3 rounded-xl font-extrabold text-base cursor-pointer">تحدي</button>
-        <button type="button" onclick="tdNextTurn()" class="bg-slate-700 hover:bg-slate-600 px-5 py-3 rounded-xl font-bold text-sm cursor-pointer">⏭️ اللاعب التالي</button>
+        <button type="button" onclick="tdPick('truth')" class="bg-blue-600 hover:bg-blue-500 px-7 py-3 rounded-xl font-extrabold cursor-pointer">صراحة</button>
+        <button type="button" onclick="tdPick('dare')" class="bg-rose-600 hover:bg-rose-500 px-7 py-3 rounded-xl font-extrabold cursor-pointer">تحدي</button>
+        <button type="button" onclick="tdNextTurn()" class="bg-slate-700 hover:bg-slate-600 px-5 py-3 rounded-xl font-bold cursor-pointer">⏭️ اللاعب التالي</button>
       </div>
     </div>
   </div>
 
   <script>
     let channel = null;
-    try { channel = new BroadcastChannel('wanasah_v6_sync'); } catch (e) {}
+    try { channel = new BroadcastChannel('wanasah_v7_sync'); } catch (e) {}
 
     const CN_WORDS = [
       'ثمن','بلورة','صامولة','لحن','شعرة','شاهد','خطاب','صيف','عصير','دقيقة',
       'صحيفة','مانجو','قرض','زيت','بصمة','فول','كبير','جواب','عطر','كابوس',
       'غناء','رقبة','حصن','إجابة','عام','قهوة','سيارة','مدرسة','قمر','بحر',
-      'كمبيوتر','ملعب','أسد','ساعة','طيارة','كتاب','مفتاح','جوال','نجمة','مطر',
-      'بيت','ذهب','خريطة','صقر','شمس','برجر','سماعة','قطار','كرة','صاروخ',
-      'موجة','بركان','غابة','سيف','تاج','مرآة','سفينة','ثلج','جسر','خيمة'
+      'كمبيوتر','ملعب','أسد','ساعة','طيارة','كتاب','مفتاح','جوال','نجمة','مطر'
     ];
 
-    const SJ_SECTIONS = {
-      all: 'الكل',
-      series_movies: 'مسلسلات وأفلام',
-      football: 'كرة القدم',
-      games: 'ألعاب',
-      general: 'عام',
-      islamic: 'إسلامي',
-      countries: 'دول',
-      letters: 'حروف',
-      gulf_art: 'فن خليجي',
-      foreign_art: 'فن أجنبي'
-    };
+    const AI_HINTS = [
+      { word: 'ليالي', num: 2 },
+      { word: 'رحلة', num: 2 },
+      { word: 'ذكريات', num: 2 },
+      { word: 'أدوات', num: 2 },
+      { word: 'طبيعة', num: 2 },
+      { word: 'مدينة', num: 2 }
+    ];
 
-    function makePack(title, t1, t2, t3) {
-      return [
-        { pts: 200, q: `[${title}] سؤال تمهيدي عن ${t1} — ما المعلومة الأبرز؟`, a: `إجابة ${t1} (200)` },
-        { pts: 200, q: `[${title}] سؤال سريع في ${t2} — اذكر مثالاً واحداً.`, a: `مثال ${t2} (200)` },
-        { pts: 400, q: `[${title}] سؤال متوسط في ${t3} — ما الفرق الأساسي؟`, a: `الفرق في ${t3} (400)` },
-        { pts: 400, q: `[${title}] اربط بين ${t1} و${t2} في جملة صحيحة.`, a: `ربط ${t1} مع ${t2}` },
-        { pts: 600, q: `[${title}] تحدي المتقدمين: ما أندر معلومة في ${t3}؟`, a: `معلومة متقدمة في ${t3}` },
-        { pts: 600, q: `[${title}] سؤال الحسم: اذكر تفصيلاً دقيقاً عن ${title}.`, a: `تفصيل الحسم في ${title}` }
-      ];
-    }
-
-    function makeCardSvg(accent = '#1e293b', badge = '★', secondary = '#f97316') {
-      return `
-        <svg viewBox="0 0 160 120" class="w-full h-24">
-          <rect width="160" height="120" fill="#d7e8f7"/>
-          <circle cx="80" cy="42" r="18" fill="#e2c7b3" stroke="#111827" stroke-width="3"/>
-          <path d="M44 114 C46 76, 114 76, 116 114 Z" fill="${accent}" stroke="#111827" stroke-width="3"/>
-          <circle cx="128" cy="28" r="14" fill="${secondary}" stroke="#111827" stroke-width="2.5"/>
-          <text x="128" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">${badge}</text>
-        </svg>
-      `;
-    }
-
+    const SJ_SECTIONS = { all: 'الكل', series_movies: 'مسلسلات وأفلام', football: 'كرة القدم', games: 'ألعاب' };
     const SJ_LIBRARY = {
-      // مسلسلات وأفلام (الصور الجديدة)
-      sopranos: { section: 'series_movies', title: 'The Sopranos', svg: makeCardSvg('#111827', 'S', '#475569'), qs: makePack('The Sopranos', 'توني سوبرانو', 'نيوجيرسي', 'العائلة') },
-      foreign_career: { section: 'series_movies', title: 'مسيرة فنان أجنبي', svg: makeCardSvg('#991b1b', '★', '#eab308'), qs: makePack('مسيرة فنان أجنبي', 'أدوار مبكرة', 'جوائز', 'أفلام') },
-      the_office: { section: 'series_movies', title: 'The Office', svg: makeCardSvg('#334155', 'D', '#0284c7'), qs: makePack('The Office', 'مايكل سكوت', 'دوانت', 'داندر ميفلين') },
-      big_bang: { section: 'series_movies', title: 'Big Bang Theory', svg: makeCardSvg('#2563eb', 'B', '#f59e0b'), qs: makePack('Big Bang Theory', 'شيلدون', 'ليونارد', 'الفيزياء') },
-      the_boys: { section: 'series_movies', title: 'The Boys', svg: makeCardSvg('#0284c7', 'V', '#dc2626'), qs: makePack('The Boys', 'هوملاندر', 'بوتشر', 'السبعة') },
-      friends: { section: 'series_movies', title: 'Friends', svg: makeCardSvg('#475569', 'F', '#eab308'), qs: makePack('Friends', 'سنترال بيرك', 'الشخصيات', 'المواسم') },
-      hotd: { section: 'series_movies', title: 'House of the Dragon', svg: makeCardSvg('#1e1b4b', '🐉', '#dc2626'), qs: makePack('House of the Dragon', 'التنين', 'التارجاريان', 'العرش') },
-      got: { section: 'series_movies', title: 'Game Of Thrones', svg: makeCardSvg('#18181b', '⚔️', '#94a3b8'), qs: makePack('Game Of Thrones', 'ويستروس', 'السيوف', 'البيوت') },
-      prison_break: { section: 'series_movies', title: 'Prison Break', svg: makeCardSvg('#0369a1', 'PB', '#78716c'), qs: makePack('Prison Break', 'مايكل سكوفيلد', 'فوكس ريفر', 'الخطة') },
-      breaking_bad: { section: 'series_movies', title: 'Breaking Bad', svg: makeCardSvg('#eab308', 'Br', '#111827'), qs: makePack('Breaking Bad', 'والتر وايت', 'جيسي', 'ألباكركي') },
-      peaky_blinders: { section: 'series_movies', title: 'Peaky Blinders', svg: makeCardSvg('#1f2937', 'PB', '#d97706'), qs: makePack('Peaky Blinders', 'تومي شيلبي', 'برمنغهام', 'العصابة') },
-      dexter: { section: 'series_movies', title: 'Dexter', svg: makeCardSvg('#f8fafc', '🩸', '#dc2626'), qs: makePack('Dexter', 'ميامي', 'المختبر', 'القواعد') },
-      vikings: { section: 'series_movies', title: 'Vikings', svg: makeCardSvg('#78350f', '🛡️', '#eab308'), qs: makePack('Vikings', 'راغنار', 'كاتيغات', 'الإبحار') },
-      walking_dead: { section: 'series_movies', title: 'The Walking Dead', svg: makeCardSvg('#3f3f46', '🧟', '#b45309'), qs: makePack('The Walking Dead', 'ريك غرايمز', 'النجاة', 'المجموعات') },
-      dark_series: { section: 'series_movies', title: 'Dark', svg: makeCardSvg('#eab308', '33', '#0f172a'), qs: makePack('Dark', 'ويندن', 'الكهف', 'الأجيال') },
-      from_series: { section: 'series_movies', title: 'From', svg: makeCardSvg('#27272a', '?', '#dc2626'), qs: makePack('From', 'البلدة', 'الليل', 'الألغاز') },
-      stranger_things: { section: 'series_movies', title: 'Stranger Things', svg: makeCardSvg('#1d4ed8', '11', '#ef4444'), qs: makePack('Stranger Things', 'هوكينز', 'العالم المقلوب', 'المختبر') },
-      cobra_kai: { section: 'series_movies', title: 'Cobra Kai', svg: makeCardSvg('#111827', '🥋', '#eab308'), qs: makePack('Cobra Kai', 'جوني لورانس', 'دانيال', 'البطولة') },
-      suits: { section: 'series_movies', title: 'Suits', svg: makeCardSvg('#0f172a', '⚖️', '#38bdf8'), qs: makePack('Suits', 'هارفي سبيكتر', 'مايك روس', 'المحاماة') },
-      better_call_saul: { section: 'series_movies', title: 'Better Call Saul', svg: makeCardSvg('#7e22ce', '⚖️', '#facc15'), qs: makePack('Better Call Saul', 'جيمي ماكغيل', 'القضايا', 'المكتب') },
-      invincible: { section: 'series_movies', title: 'Invincible', svg: makeCardSvg('#dc2626', 'I', '#facc15'), qs: makePack('Invincible', 'مارك', 'أومني مان', 'الفضاء') },
-      brooklyn_99: { section: 'series_movies', title: 'Brooklyn 99', svg: makeCardSvg('#1e3a8a', '99', '#0ea5e9'), qs: makePack('Brooklyn 99', 'جيك بيرالتا', 'المركز', 'القضايا') },
-      lotr: { section: 'series_movies', title: 'Lord of the Rings', svg: makeCardSvg('#4b5563', '💍', '#eab308'), qs: makePack('Lord of the Rings', 'غاندالف', 'فرودو', 'الخاتم') },
-      harry_potter: { section: 'series_movies', title: 'Harry Potter', svg: makeCardSvg('#1e1b4b', '⚡', '#f59e0b'), qs: makePack('Harry Potter', 'هوغوورتس', 'المنازل', 'التعاويذ') },
-
-      // كرة القدم (الصور الجديدة)
-      world_cup: { section: 'football', title: 'كأس العالم', svg: makeCardSvg('#ca8a04', '🏆', '#16a34a'), qs: makePack('كأس العالم', 'البطولات', 'النهائيات', 'الهدافون') },
-      world_football: { section: 'football', title: 'كرة قدم عالمية', svg: makeCardSvg('#0284c7', '7/10', '#dc2626'), qs: makePack('كرة قدم عالمية', 'الأساطير', 'الأرقام', 'المباريات') },
-      commentator: { section: 'football', title: 'صوت المعلق', svg: makeCardSvg('#111827', '🎙️', '#22c55e'), qs: makePack('صوت المعلق', 'الإفيهات', 'النهائيات', 'التعليق') },
-      ucl: { section: 'football', title: 'دوري أبطال أوروبا', svg: makeCardSvg('#1e3a8a', 'UCL', '#cbd5e1'), qs: makePack('دوري أبطال أوروبا', 'الأكثر تتويجاً', 'الليالي الأوروبية', 'الهدافون') },
-      who_player: { section: 'football', title: 'من هو اللاعب', svg: makeCardSvg('#0ea5e9', '?', '#f97316'), qs: makePack('من هو اللاعب', 'الاحتفالات', 'الأندية', 'المنتخبات') },
-      player_num: { section: 'football', title: 'رقم اللاعب', svg: makeCardSvg('#1d4ed8', '#', '#facc15'), qs: makePack('رقم اللاعب', 'الأرقام التاريخية', 'القمصان', 'المراكز') },
-      who_scored: { section: 'football', title: 'من سجل الهدف', svg: makeCardSvg('#65a30d', '⚽', '#166534'), qs: makePack('من سجل الهدف', 'اللحظات الحاسمة', 'البطولات', 'الدقائق') },
-      player_name: { section: 'football', title: 'اسم اللاعب', svg: makeCardSvg('#111827', '77', '#dc2626'), qs: makePack('اسم اللاعب', 'الجنسيات', 'الأندية', 'الألقاب') },
-      players_challenge: { section: 'football', title: 'تحدي اللاعبين', svg: makeCardSvg('#15803d', 'VS', '#eab308'), qs: makePack('تحدي اللاعبين', 'المقارنات', 'الأرقام', 'البطولات') },
-      kuwait_league: { section: 'football', title: 'الدوري الكويتي', svg: makeCardSvg('#1d4ed8', '17', '#16a34a'), qs: makePack('الدوري الكويتي', 'الأندية', 'البطولات', 'اللاعبون') },
-      saudi_nt: { section: 'football', title: 'المنتخب السعودي', svg: makeCardSvg('#f8fafc', '9', '#15803d'), qs: makePack('المنتخب السعودي', 'كأس العالم', 'آسيا', 'النجوم') },
-      saudi_league: { section: 'football', title: 'الدوري السعودي', svg: makeCardSvg('#1e3a8a', 'SPL', '#eab308'), qs: makePack('الدوري السعودي', 'الأندية', 'الهدافون', 'الألقاب') },
-      qatar_fb: { section: 'football', title: 'كرة قدم قطرية', svg: makeCardSvg('#881337', '11', '#f8fafc'), qs: makePack('كرة قدم قطرية', 'المنتخب', 'الأندية', 'البطولات') },
-      bahrain_fb: { section: 'football', title: 'كرة قدم بحرينية', svg: makeCardSvg('#dc2626', '13', '#f8fafc'), qs: makePack('كرة قدم بحرينية', 'المنتخب', 'الأندية', 'البطولات') },
-      fb_logos: { section: 'football', title: 'شعارات كروية', svg: makeCardSvg('#1e293b', '🛡️', '#38bdf8'), qs: makePack('شعارات كروية', 'الأندية الكبرى', 'الألوان', 'التأسيس') },
-      uae_fb: { section: 'football', title: 'كرة قدم إماراتية', svg: makeCardSvg('#f8fafc', '10', '#16a34a'), qs: makePack('كرة قدم إماراتية', 'الأندية', 'المنتخب', 'النجوم') },
-      league_name: { section: 'football', title: 'اسم الدوري', svg: makeCardSvg('#312e81', '👑', '#ec4899'), qs: makePack('اسم الدوري', 'الشعارات', 'الفرق', 'الألقاب') },
-      kits: { section: 'football', title: 'أطقم اللاعبين', svg: makeCardSvg('#2563eb', '7', '#eab308'), qs: makePack('أطقم اللاعبين', 'المواسم', 'الألوان', 'الأرقام') },
-      young_players: { section: 'football', title: 'لاعبين صغار', svg: makeCardSvg('#eab308', '10', '#2563eb'), qs: makePack('لاعبين صغار', 'البدايات', 'البطولات', 'الأساطير') },
-      haircut: { section: 'football', title: 'تسريحة لاعب', svg: makeCardSvg('#dc2626', '8', '#111827'), qs: makePack('تسريحة لاعب', 'المونديال', 'الترندات', 'النجوم') },
-      ai_fb: { section: 'football', title: 'Ai كروية', svg: makeCardSvg('#f8fafc', 'AI', '#0ea5e9'), qs: makePack('Ai كروية', 'تخمين اللاعب', 'التفاصيل', 'الأرقام') },
-      fb_order: { section: 'football', title: 'ترتيب كروي', svg: makeCardSvg('#0f172a', '1-4', '#22c55e'), qs: makePack('ترتيب كروي', 'الهدافون', 'السنوات', 'الألقاب') },
-
-      // ألعاب (الصور الجديدة)
-      games_clips: { section: 'games', title: 'مقاطع Games', svg: makeCardSvg('#334155', '▶', '#f97316'), qs: makePack('مقاطع Games', 'اللقطات', 'الألعاب', 'البطولات') },
-      video_games: { section: 'games', title: 'Video Games', svg: makeCardSvg('#1e293b', '🎮', '#06b6d4'), qs: makePack('Video Games', 'الكنترولر', 'المنصات', 'الألعاب') },
-      game_poster: { section: 'games', title: 'بوستر لعبة', svg: makeCardSvg('#dc2626', 'GTA', '#22c55e'), qs: makePack('بوستر لعبة', 'الأغلفة', 'الشخصيات', 'الإصدارات') },
-      no_word_games: { section: 'games', title: 'ولا كلمة Games', svg: makeCardSvg('#b91c1c', 'M', '#f8fafc'), qs: makePack('ولا كلمة Games', 'التمثيل', 'الرموز', 'الشخصيات') },
-      cod: { section: 'games', title: 'Call of Duty', svg: makeCardSvg('#3f6212', 'COD', '#111827'), qs: makePack('Call of Duty', 'الأطوار', 'الخرائط', 'الشخصيات') },
-      game_outfit: { section: 'games', title: 'طقم لعبة', svg: makeCardSvg('#f8fafc', '⚔️', '#dc2626'), qs: makePack('طقم لعبة', 'الأزياء', 'الأسلحة', 'الشخصيات') },
-      elden_ring: { section: 'games', title: 'Elden Ring', svg: makeCardSvg('#7f1d1d', 'ER', '#eab308'), qs: makePack('Elden Ring', 'الزعماء', 'الخريطة', 'الأسلحة') },
-      red_dead: { section: 'games', title: 'Red Dead', svg: makeCardSvg('#78350f', 'RDR', '#111827'), qs: makePack('Red Dead', 'آرثر مورغان', 'الغرب', 'المهمات') },
-      resident_evil: { section: 'games', title: 'Resident Evil', svg: makeCardSvg('#1e293b', 'RE', '#dc2626'), qs: makePack('Resident Evil', 'الشخصيات', 'الأجزاء', 'الألغاز') },
-      fortnite: { section: 'games', title: 'Fortnite', svg: makeCardSvg('#15803d', '🦙', '#a855f7'), qs: makePack('Fortnite', 'الباتل رويال', 'الأسلحة', 'الفصول') },
-      valorant: { section: 'games', title: 'Valorant', svg: makeCardSvg('#dc2626', 'VAL', '#0ea5e9'), qs: makePack('Valorant', 'العملاء', 'القدرات', 'الخرائط') },
-      lol: { section: 'games', title: 'League of Legends', svg: makeCardSvg('#1e3a8a', 'LoL', '#eab308'), qs: makePack('League of Legends', 'الأبطال', 'المسارات', 'البطولات') },
-
-      // عام / إسلامي / دول / حروف / فن خليجي / فن أجنبي
-      grammar: { section: 'general', title: 'نحو وإعراب', svg: makeCardSvg('#0284c7', 'ن', '#ef4444'), qs: makePack('نحو وإعراب', 'المبتدأ والخبر', 'كان وأخواتها', 'الفاعل') },
-      literature: { section: 'general', title: 'لغة وأدب', svg: makeCardSvg('#0369a1', 'أ', '#f59e0b'), qs: makePack('لغة وأدب', 'المعلقات', 'البلاغة', 'الجاحظ') },
-      history: { section: 'general', title: 'تاريخ', svg: makeCardSvg('#0f766e', '🏛️', '#eab308'), qs: makePack('تاريخ', 'الأهرامات', 'الحضارات', 'الفتوحات') },
-      tech: { section: 'general', title: 'تكنولوجيا', svg: makeCardSvg('#334155', '💻', '#38bdf8'), qs: makePack('تكنولوجيا', 'المعالجات', 'الشبكات', 'البرمجة') },
-      cars: { section: 'general', title: 'سيارات', svg: makeCardSvg('#111827', '🚗', '#facc15'), qs: makePack('سيارات', 'المحركات', 'الدرفت', 'الشركات') },
-      falcons: { section: 'general', title: 'Falcons', svg: makeCardSvg('#16a34a', '🦅', '#111827'), qs: makePack('Falcons', 'إيسبورتس', 'بطولات', 'ألعاب') },
-      quran: { section: 'islamic', title: 'القرآن', svg: makeCardSvg('#15803d', '📖', '#eab308'), qs: makePack('القرآن', 'السور', 'الآيات', 'المكي والمدني') },
-      seerah: { section: 'islamic', title: 'السيرة النبوية', svg: makeCardSvg('#166534', '🕋', '#22c55e'), qs: makePack('السيرة النبوية', 'الهجرة', 'الغزوات', 'المدينة') },
-      countries_capitals: { section: 'countries', title: 'دول وعواصم', svg: makeCardSvg('#0284c7', '🌍', '#22c55e'), qs: makePack('دول وعواصم', 'عواصم عربية', 'عواصم عالمية', 'قارات') },
-      flags: { section: 'countries', title: 'أعلام', svg: makeCardSvg('#1d4ed8', '🏳️', '#dc2626'), qs: makePack('أعلام', 'ألوان', 'رموز', 'دول') },
-      letters_main: { section: 'letters', title: 'حروف', svg: makeCardSvg('#f97316', 'س', '#0284c7'), qs: makePack('حروف', 'حروف الربط', 'تخمين الكلمة', 'الحرف الأوسط') },
-      gulf_art_main: { section: 'gulf_art', title: 'فن خليجي', svg: makeCardSvg('#7e22ce', '🎭', '#eab308'), qs: makePack('فن خليجي', 'الدراما الخليجية', 'الكوميديا', 'المسرح') },
-      foreign_art_main: { section: 'foreign_art', title: 'فن أجنبي', svg: makeCardSvg('#1e293b', '🎬', '#f97316'), qs: makePack('فن أجنبي', 'هوليوود', 'أدوار', 'مخرجون') }
+      breaking_bad: { section: 'series_movies', title: 'Breaking Bad', qs: [{ pts: 200, q: 'ما اسم شخصية براين كرانستون؟', a: 'والتر وايت' }] },
+      stranger_things: { section: 'series_movies', title: 'Stranger Things', qs: [{ pts: 200, q: 'ما اسم البلدة في المسلسل؟', a: 'هوكينز' }] },
+      world_cup: { section: 'football', title: 'كأس العالم', qs: [{ pts: 200, q: 'كم مرة تقام البطولة؟', a: 'كل 4 سنوات' }] },
+      fortnite: { section: 'games', title: 'Fortnite', qs: [{ pts: 200, q: 'ما اسم الطور الأشهر؟', a: 'باتل رويال' }] }
     };
 
-    const TD_TRUTHS = [
-      'لو انحشرت بموقف صعب الساعة 3 الفجر، مين أعز خوي تتصل عليه أول واحد؟',
-      'وش أكثر موقف مضحك صار بينك وبين خويك ما تنسونه أبداً؟',
-      'هل قد زعلت من خويك وما قلت له؟ وش كان السبب؟',
-      'وش الصفة اللي تعجبك أكثر شي في أعز خوي عندك؟',
-      'مين أكثر خوي في القروب يعتمد عليه وقت الجد؟',
-      'وش أكبر سر يعرفه عنك خويك وما يعرفه غيره؟',
-      'لو ربحت مليون ريال، وش أول هدية تجيبها لأعز خوي؟',
-      'مين أكثر خوي دايم يطنش الرسايل ويرد بعد يومين؟'
-    ];
-    const TD_DARES = [
-      'اتصل على أعز خوي وقل له: "ترى أنت أغلى واحد عندي" بدون تبرير!',
-      'امدح خويك بصوت عالي بـ 3 صفات فخمة!',
-      'اكتب لخويك في القروب: "اعزمني على حسابك اليوم"!',
-      'قلد ضحكة أو كلام واحد من الأخويا في الجلسة!',
-      'تحدي نظرات مع خويك 20 ثانية بدون ضحك!',
-      'احكي قصة تعارفك مع أعز خوي بأسلوب مذيع!'
-    ];
-    const BK_WORDS = ['المطعم','الملعب','المدرسة','الطيارة','السينما','البحر','المستشفى','السوق','المسبح','البر'];
+    const TD_TRUTHS = ['مين أكثر خوي يعتمد عليه؟', 'وش أكثر موقف محرج صار لك؟'];
+    const TD_DARES = ['امدح خويك قدام الكل!', 'قلد صوت معلق كرة!'];
+    const BK_WORDS = ['المطعم','الملعب','المدرسة','الطيارة','السينما'];
 
     let activeSjSection = 'all';
+    let bkShowRole = false;
+
     let state = {
       roomCode: '',
       me: null,
       players: [],
+      joinLog: [],
       selectedGame: 'codenames',
       activeGame: null,
       statusMsg: 'بانتظار المضيف سوف يختار اللعبة والأدوار',
       team1Name: 'الفريق الأزرق',
       team2Name: 'الفريق الأحمر',
-      sjSelectedCats: ['breaking_bad', 'stranger_things', 'world_cup', 'fortnite', 'call_of_duty', 'valorant'],
+      aiSpymasters: { blue: false, red: true },
+      sjSelectedCats: ['breaking_bad', 'stranger_things', 'world_cup', 'fortnite'],
       sjScores: [0, 0],
       sjUsed: [],
       cnWords: [],
@@ -497,32 +384,42 @@
       tdIndex: 0
     };
 
-    let bkShowRole = false;
-    let currentSjBtnId = '', currentSjPts = 0;
-
     function toast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden-el');
       clearTimeout(window._t);
-      window._t = setTimeout(() => t.classList.add('hidden-el'), 2600);
+      window._t = setTimeout(() => t.classList.add('hidden-el'), 2800);
     }
 
     function genCode(n = 5) { return Math.random().toString(36).substring(2, 2 + n).toUpperCase(); }
     function isLeoAdmin(name) { return name.trim().toLowerCase() === 'leo ammar'; }
 
+    function encodeHashState() {
+      try {
+        const compact = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        window.location.hash = `room=${state.roomCode}&s=${compact}`;
+      } catch (e) {}
+    }
+
     function saveRoom() {
       if (!state.roomCode) return;
-      try { localStorage.setItem('wanasah_v6_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
-      if (channel) try { channel.postMessage({ type: 'SYNC_V6', roomCode: state.roomCode, data: state }); } catch (e) {}
+      try { localStorage.setItem('wanasah_v7_' + state.roomCode, JSON.stringify(state)); } catch (e) {}
+      encodeHashState();
+      if (channel) try { channel.postMessage({ type: 'SYNC_V7', roomCode: state.roomCode, data: state }); } catch (e) {}
     }
 
     if (channel) {
       channel.onmessage = (e) => {
-        if (e.data && e.data.type === 'SYNC_V6' && state.me && e.data.roomCode === state.roomCode) {
+        if (e.data && e.data.type === 'SYNC_V7' && state.me && e.data.roomCode === state.roomCode) {
           const d = e.data.data;
           const myId = state.me.id;
+          const prevCount = state.players.length;
           state = { ...d, me: d.players.find(p => p.id === myId) || state.me };
+          if (d.players.length > prevCount) {
+            const newest = d.players[d.players.length - 1];
+            toast(`🔔 دخل ${newest.name} إلى الغرفة!`);
+          }
           renderScreen();
         }
       };
@@ -535,6 +432,7 @@
       state.roomCode = custom || genCode(5);
       state.me = { id: genCode(8), name, isHost: true, isAdmin: true, team: 'blue', role: 'guesser' };
       state.players = [state.me];
+      state.joinLog = [`دخل ${name} (المضيف)`];
       state.activeGame = null;
       initCodenamesData();
       saveRoom();
@@ -546,17 +444,23 @@
       if (!name) return toast('اكتب اسم اللاعب أولاً!');
       const code = (document.getElementById('joinRoomCode').value || '').trim().toUpperCase();
       if (!code) return toast('أدخل رمز الغرفة!');
+
       let ex = null;
-      try { ex = JSON.parse(localStorage.getItem('wanasah_v6_' + code) || 'null'); } catch (e) {}
-      state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'blue', role: 'guesser' };
+      try { ex = JSON.parse(localStorage.getItem('wanasah_v7_' + code) || 'null'); } catch (e) {}
+
+      state.me = { id: genCode(8), name, isHost: false, isAdmin: isLeoAdmin(name), team: 'red', role: 'guesser' };
       if (ex) {
-        state = { ...ex, me: state.me, players: [...ex.players, state.me] };
+        const players = [...ex.players.filter(p => p.id !== state.me.id), state.me];
+        const joinLog = [...(ex.joinLog || []), `دخل ${name}`].slice(-6);
+        state = { ...ex, me: state.me, players, joinLog };
       } else {
         state.roomCode = code;
         state.players = [state.me];
+        state.joinLog = [`دخل ${name}`];
         initCodenamesData();
       }
       saveRoom();
+      toast(`🔔 دخل ${name} إلى الغرفة!`);
       renderScreen();
     }
 
@@ -569,63 +473,54 @@
     }
 
     function copyInviteLink() {
-      const base = (window.location.href || '').split('#')[0];
-      const url = `${base}#room=${state.roomCode}`;
-      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      encodeHashState();
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
       toast('تم نسخ رابط الغرفة! ✅');
     }
 
     function pickTeam(team) {
       state.me.team = team;
-      state.players = state.players.map(p => p.id === state.me.id ? { ...p, team } : p);
+      if (state.me.role === 'spymaster' && state.aiSpymasters[team]) {
+        state.me.role = 'guesser';
+      }
+      state.players = state.players.map(p => p.id === state.me.id ? { ...p, team: state.me.team, role: state.me.role } : p);
       saveRoom();
       renderScreen();
+    }
+
+    function toggleAiSpymaster(team, enabled) {
+      state.aiSpymasters[team] = enabled;
+      if (enabled) {
+        state.players = state.players.map(p => p.team === team && p.role === 'spymaster' ? { ...p, role: 'guesser' } : p);
+        if (state.me.team === team && state.me.role === 'spymaster') state.me.role = 'guesser';
+        toast(`تم تعيين AI كقائد للفريق ${team === 'blue' ? 'الأول' : 'الثاني'} — لا يمكن تعيين قائد بشري له.`);
+      }
+      saveRoom();
+      renderScreen();
+    }
+
+    function becomeSpymaster() {
+      const team = state.me.team;
+      if (state.aiSpymasters[team]) {
+        return toast('❌ هذا الفريق يقوده الذكاء الاصطناعي — لا يمكن تعيين قائد بشري!');
+      }
+      state.players = state.players.map(p => {
+        if (p.id === state.me.id) return { ...p, role: 'spymaster' };
+        if (p.team === team && p.role === 'spymaster') return { ...p, role: 'guesser' };
+        return p;
+      });
+      state.me = state.players.find(p => p.id === state.me.id);
+      saveRoom();
+      renderScreen();
+      toast('أنت الآن قائد الهنتات لفريقك 🕵️');
     }
 
     function selectGame(g) {
       state.selectedGame = g;
       const names = { codenames: 'كود نيمز', sienjeem: 'سين جيم', barzkarz: 'لعبة برز كرز', truthdare: 'صراحة أو تحدي' };
       document.getElementById('selectedGameLabel').textContent = names[g];
-      document.querySelectorAll('.game-card').forEach(el => {
-        el.classList.remove('border-cyan-400', 'bg-cyan-950/50');
-        el.classList.add('border-slate-700', 'bg-slate-900/70');
-      });
-      const sel = document.getElementById('gcard-' + g);
-      sel.classList.remove('border-slate-700', 'bg-slate-900/70');
-      sel.classList.add('border-cyan-400', 'bg-cyan-950/50');
+      document.getElementById('cnAiSetupBox').classList.toggle('hidden-el', g !== 'codenames');
       document.getElementById('sjCategoryPickerBox').classList.toggle('hidden-el', g !== 'sienjeem');
-      renderSjPicker();
-      saveRoom();
-    }
-
-    function renderSjPicker() {
-      document.getElementById('sjSelectedCount').textContent = `المختار: ${state.sjSelectedCats.length} / 6`;
-      document.getElementById('sjSectionFilters').innerHTML = Object.entries(SJ_SECTIONS).map(([k, label]) => `
-        <button type="button" onclick="activeSjSection='${k}';renderSjPicker();"
-          class="px-3 py-1.5 rounded-full text-xs font-black cursor-pointer transition ${activeSjSection === k ? 'bg-orange-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${label}</button>
-      `).join('');
-
-      const entries = Object.entries(SJ_LIBRARY).filter(([, v]) => activeSjSection === 'all' || v.section === activeSjSection);
-      document.getElementById('sjPickerGrid').innerHTML = entries.map(([key, item]) => {
-        const active = state.sjSelectedCats.includes(key);
-        return `
-          <button type="button" onclick="toggleSjCat('${key}')"
-            class="rounded-2xl overflow-hidden border-2 text-center cursor-pointer transition flex flex-col ${active ? 'border-orange-400 ring-2 ring-orange-400/60 scale-[1.02]' : 'border-slate-700 hover:border-slate-500'}">
-            <div class="cat-art">${item.svg}</div>
-            <div class="bg-orange-500 text-white font-black text-xs py-2 px-1 truncate">${item.title}</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function toggleSjCat(key) {
-      if (state.sjSelectedCats.includes(key)) {
-        state.sjSelectedCats = state.sjSelectedCats.filter(k => k !== key);
-      } else {
-        if (state.sjSelectedCats.length >= 6) return toast('الحد المسموح 6 فئات فقط!');
-        state.sjSelectedCats.push(key);
-      }
-      renderSjPicker();
       saveRoom();
     }
 
@@ -635,50 +530,35 @@
       saveRoom();
     }
 
-    function assignSpymaster(playerId, team) {
-      state.players = state.players.map(p => {
-        if (p.id === playerId) return { ...p, team, role: 'spymaster' };
-        if (p.team === team && p.role === 'spymaster') return { ...p, role: 'guesser' };
-        return p;
-      });
-      if (state.me.id === playerId) state.me = state.players.find(p => p.id === playerId);
-      saveRoom();
-      renderScreen();
-      toast('تم تعيين قائد الهنتات بنجاح!');
-    }
-
-    function becomeSpymaster() { assignSpymaster(state.me.id, state.me.team); }
-
     function hostStartSelectedGame() {
-      if (state.selectedGame === 'sienjeem' && state.sjSelectedCats.length === 0) {
-        return toast('اختر فئة واحدة على الأقل (حتى 6 فئات)!');
-      }
       state.activeGame = state.selectedGame;
       if (state.activeGame === 'codenames') initCodenamesData();
-      if (state.activeGame === 'sienjeem') { state.sjScores = [0, 0]; state.sjUsed = []; }
-      if (state.activeGame === 'barzkarz') bkNewRound(true);
+      if (state.activeGame === 'barzkarz') {
+        state.bkWord = BK_WORDS[Math.floor(Math.random() * BK_WORDS.length)];
+        const r = state.players[Math.floor(Math.random() * state.players.length)];
+        state.bkImposterId = r ? r.id : '';
+      }
       saveRoom();
       renderScreen();
     }
 
     function restartCurrentGame() {
-      if (state.activeGame === 'codenames') { initCodenamesData(); toast('جولة جديدة بكلمات جديدة!'); }
-      else if (state.activeGame === 'sienjeem') { state.sjUsed = []; state.sjScores = [0, 0]; toast('تمت إعادة تعيين سين جيم!'); }
-      else if (state.activeGame === 'barzkarz') { bkNewRound(true); toast('سالفة جديدة!'); }
-      else if (state.activeGame === 'truthdare') { tdNextTurn(); }
+      if (state.activeGame === 'codenames') initCodenamesData();
+      if (state.activeGame === 'sienjeem') { state.sjUsed = []; state.sjScores = [0, 0]; }
       saveRoom();
       renderScreen();
     }
 
     function endGameToLobby() {
       state.activeGame = null;
-      state.statusMsg = 'بانتظار المضيف سوف يغير اللعبة والأدوار';
       saveRoom();
       renderScreen();
     }
 
     function renderScreen() {
       document.getElementById('entryScreen').classList.add('hidden-el');
+      document.getElementById('joinFeedText').textContent = (state.joinLog || []).join(' • ') || 'جاهز';
+
       if (!state.activeGame) {
         document.getElementById('gameScreen').classList.add('hidden-el');
         document.getElementById('lobbyScreen').classList.remove('hidden-el');
@@ -686,25 +566,23 @@
         const isHost = state.me.isHost || state.me.isAdmin;
         document.getElementById('hostSetupBox').classList.toggle('hidden-el', !isHost);
         document.getElementById('guestWaitingBox').classList.toggle('hidden-el', isHost);
-        document.getElementById('guestWaitTitle').textContent = state.statusMsg;
-        document.getElementById('sjCategoryPickerBox').classList.toggle('hidden-el', state.selectedGame !== 'sienjeem');
-        renderSjPicker();
+        document.getElementById('aiBlueToggle').checked = !!state.aiSpymasters.blue;
+        document.getElementById('aiRedToggle').checked = !!state.aiSpymasters.red;
         document.getElementById('lobbyPlayersList').innerHTML = state.players.map(p => `
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs">
-            <span class="font-bold text-sm">${p.name} ${p.isHost ? '👑' : ''} ${p.role === 'spymaster' ? '🕵️ قائد' : ''}</span>
-            <div class="flex gap-1">
-              <button type="button" onclick="assignSpymaster('${p.id}','blue')" class="bg-blue-700 px-2 py-1 rounded font-bold cursor-pointer">قائد 1</button>
-              <button type="button" onclick="assignSpymaster('${p.id}','red')" class="bg-rose-700 px-2 py-1 rounded font-bold cursor-pointer">قائد 2</button>
-            </div>
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs">
+            <span class="font-bold">${p.name} ${p.isHost ? '👑' : ''}</span>
+            <span class="text-cyan-300">${p.team === 'blue' ? state.team1Name : state.team2Name}</span>
           </div>`).join('');
+        document.getElementById('guestPlayersList').innerHTML = state.players.map(p =>
+          `<span class="bg-slate-800 px-3 py-1 rounded-full">${p.name}</span>`).join('');
         return;
       }
 
       document.getElementById('lobbyScreen').classList.add('hidden-el');
       document.getElementById('gameScreen').classList.remove('hidden-el');
-      const titles = { codenames: '🕵️ كود نيمز', sienjeem: '🧠 سين جيم', barzkarz: '🎭 لعبة برز كرز', truthdare: '🔥 صراحة أو تحدي (الأخويا)' };
+      document.getElementById('gamePlayersCountBadge').textContent = `اللاعبون: ${state.players.length}`;
+      const titles = { codenames: '🕵️ كود نيمز', sienjeem: '🧠 سين جيم', barzkarz: '🎭 لعبة برز كرز', truthdare: '🔥 صراحة أو تحدي' };
       document.getElementById('activeGameTitle').textContent = titles[state.activeGame];
-
       ['codenames', 'sienjeem', 'barzkarz', 'truthdare'].forEach(g => {
         document.getElementById('view-' + g).classList.toggle('hidden-el', g !== state.activeGame);
       });
@@ -719,7 +597,19 @@
       if (state.activeGame === 'truthdare') renderTD();
     }
 
-    // كود نيمز
+    function generateAiHintForTeam(team) {
+      const left = state.cnWords.filter(c => !c.revealed && c.role === team).length;
+      const sample = AI_HINTS[Math.floor(Math.random() * AI_HINTS.length)];
+      const num = Math.max(1, Math.min(left || 1, sample.num));
+      state.cnHint = {
+        by: `AI (${team === 'blue' ? state.team1Name : state.team2Name})`,
+        team,
+        word: sample.word,
+        num,
+        isAi: true
+      };
+    }
+
     function initCodenamesData() {
       const words = [...CN_WORDS].sort(() => Math.random() - 0.5).slice(0, 25);
       const roles = [...Array(9).fill('blue'), ...Array(8).fill('red'), ...Array(7).fill('neutral'), 'assassin'].sort(() => Math.random() - 0.5);
@@ -728,14 +618,24 @@
       state.cnRevealAll = false;
       state.cnAdminReveal = false;
       state.cnHint = null;
+      if (state.aiSpymasters.blue) generateAiHintForTeam('blue');
+    }
+
+    function triggerAiHintNow() {
+      generateAiHintForTeam(state.cnTurn);
+      saveRoom();
+      renderCodenames();
+      toast('🤖 الذكاء الاصطناعي أعطى هنت للدور الحالي!');
     }
 
     function sendHumanHint() {
+      const team = state.cnTurn;
+      if (state.aiSpymasters[team]) return toast('هذا الفريق يقوده AI، لا يمكن إرسال هنت يدوي له.');
       if (state.me.role !== 'spymaster') return toast('فقط قائد الهنتات يقدر يرسل هنت!');
       const word = (document.getElementById('cnHintWordInput').value || '').trim();
       const num = Number(document.getElementById('cnHintNumInput').value || 1);
       if (!word) return toast('اكتب الهنت أولاً!');
-      state.cnHint = { by: state.me.name, team: state.cnTurn, word, num };
+      state.cnHint = { by: state.me.name, team, word, num, isAi: false };
       document.getElementById('cnHintWordInput').value = '';
       saveRoom();
       renderCodenames();
@@ -750,6 +650,7 @@
         document.getElementById('blackLossModal').classList.remove('hidden-el');
       } else if (c.role !== state.cnTurn) {
         state.cnTurn = state.cnTurn === 'blue' ? 'red' : 'blue';
+        if (state.aiSpymasters[state.cnTurn]) generateAiHintForTeam(state.cnTurn);
         toast('انتقل الدور للفريق الآخر!');
       }
       saveRoom();
@@ -765,6 +666,7 @@
 
     function cnEndTurn() {
       state.cnTurn = state.cnTurn === 'blue' ? 'red' : 'blue';
+      if (state.aiSpymasters[state.cnTurn]) generateAiHintForTeam(state.cnTurn);
       saveRoom();
       renderCodenames();
     }
@@ -774,19 +676,27 @@
     function renderCodenames() {
       const bLeft = state.cnWords.filter(c => !c.revealed && c.role === 'blue').length;
       const rLeft = state.cnWords.filter(c => !c.revealed && c.role === 'red').length;
-      document.getElementById('cnTurnBanner').textContent = state.cnRevealAll ? 'انتهت اللعبة (اللوحة مكشوفة)' : `الدور على: ${state.cnTurn === 'blue' ? state.team1Name : state.team2Name}`;
+      document.getElementById('cnTurnBanner').textContent = state.cnRevealAll ? 'انتهت اللعبة' : `الدور على: ${state.cnTurn === 'blue' ? state.team1Name : state.team2Name}`;
       document.getElementById('cnBlueLeftBadge').textContent = `${state.team1Name}: ${bLeft}`;
       document.getElementById('cnRedLeftBadge').textContent = `${state.team2Name}: ${rLeft}`;
       document.getElementById('cnAdminRevealBtn').classList.toggle('hidden-el', !state.me.isAdmin);
 
-      const spies = state.players.filter(p => p.role === 'spymaster').map(p => `${p.name} (${p.team === 'blue' ? state.team1Name : state.team2Name})`);
-      document.getElementById('cnSpyNames').textContent = spies.length ? `قادة الهنتات: ${spies.join(' | ')}` : 'لا يوجد قائد هنتات معيّن بعد';
-      document.getElementById('cnCurrentHintDisplay').textContent = state.cnHint
-        ? `«${state.cnHint.word}» — (${state.cnHint.num}) من القائد ${state.cnHint.by}`
-        : 'لا يوجد هنت بعد — القائد يكتب هنت ورقم';
+      const myTeamHasAi = !!state.aiSpymasters[state.me.team];
+      const spyBtn = document.getElementById('becomeSpyBtn');
+      spyBtn.disabled = myTeamHasAi;
+      spyBtn.classList.toggle('opacity-40', myTeamHasAi);
+      spyBtn.textContent = myTeamHasAi ? '🤖 فريقك يقوده AI' : '🕵️ صِر قائد الهنتات';
 
-      const isSpy = state.me.role === 'spymaster';
-      const showAll = state.cnRevealAll || isSpy || (state.cnAdminReveal && state.me.isAdmin);
+      document.getElementById('cnSpyNames').textContent =
+        `AI الفريق 1: ${state.aiSpymasters.blue ? 'مفعّل' : 'متوقف'} | AI الفريق 2: ${state.aiSpymasters.red ? 'مفعّل' : 'متوقف'}`;
+
+      document.getElementById('cnCurrentHintDisplay').textContent = state.cnHint
+        ? `${state.cnHint.isAi ? '🤖' : '🕵️'} «${state.cnHint.word}» — (${state.cnHint.num}) من ${state.cnHint.by}`
+        : 'لا يوجد هنت بعد';
+
+      document.getElementById('cnHumanHintBar').classList.toggle('hidden-el', !!state.aiSpymasters[state.cnTurn]);
+
+      const showAll = state.cnRevealAll || state.me.role === 'spymaster' || (state.cnAdminReveal && state.me.isAdmin);
       document.getElementById('codenamesGrid').innerHTML = state.cnWords.map((c, i) => {
         const show = c.revealed || showAll;
         let cls = 'cn-unrevealed';
@@ -800,70 +710,27 @@
       }).join('');
     }
 
-    // سين جيم
     function renderSienJeem() {
       document.getElementById('sjTeam1Title').textContent = state.team1Name;
       document.getElementById('sjTeam2Title').textContent = state.team2Name;
       document.getElementById('sjScore1').textContent = state.sjScores[0];
       document.getElementById('sjScore2').textContent = state.sjScores[1];
-      const cats = state.sjSelectedCats.slice(0, 6);
-      document.getElementById('sjCategoriesBoard').innerHTML = cats.map((key) => {
+      document.getElementById('sjCategoriesBoard').innerHTML = state.sjSelectedCats.slice(0, 6).map(key => {
         const cat = SJ_LIBRARY[key];
         if (!cat) return '';
-        return `<div class="glass rounded-2xl overflow-hidden border border-orange-500/40">
-          <div class="cat-art">${cat.svg}</div>
-          <div class="bg-orange-500 text-white text-center font-black py-2 text-sm">${cat.title}</div>
-          <div class="p-3 grid grid-cols-2 gap-2">
-            ${cat.qs.map((item, qi) => {
-              const id = `${key}_${qi}`;
-              const used = state.sjUsed.includes(id);
-              return `<button type="button" onclick="openSjQ('${id}', '${key}', ${qi})" ${used ? 'disabled' : ''} class="py-2.5 rounded-xl font-black text-base cursor-pointer transition ${used ? 'bg-slate-800 text-slate-600' : 'bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-white'}">${item.pts}</button>`;
-            }).join('')}
-          </div>
-        </div>`;
+        return `<div class="glass rounded-2xl p-4 text-center"><div class="font-black text-orange-400 mb-2">${cat.title}</div><div class="text-sm text-slate-200">${cat.qs[0].q}</div></div>`;
       }).join('');
     }
 
-    function openSjQ(id, key, qi) {
-      const cat = SJ_LIBRARY[key];
-      const item = cat.qs[qi];
-      currentSjBtnId = id;
-      currentSjPts = item.pts;
-      document.getElementById('sjModalMeta').textContent = `${cat.title} — ${item.pts} نقطة`;
-      document.getElementById('sjModalQ').textContent = item.q;
-      document.getElementById('sjModalA').textContent = `الإجابة: ${item.a}`;
-      document.getElementById('sjModalA').classList.add('hidden-el');
-      document.getElementById('sjQuestionModal').classList.remove('hidden-el');
-    }
-
-    function sjAwardAndClose(teamNum) {
-      if (!state.sjUsed.includes(currentSjBtnId)) state.sjUsed.push(currentSjBtnId);
-      state.sjScores[teamNum - 1] += currentSjPts;
-      document.getElementById('sjQuestionModal').classList.add('hidden-el');
-      saveRoom();
-      renderSienJeem();
-    }
-
-    function sjAddScore(teamNum, pts) { state.sjScores[teamNum - 1] += pts; saveRoom(); renderSienJeem(); }
-
-    // برز كرز
-    function bkNewRound(skipSave = false) {
-      state.bkWord = BK_WORDS[Math.floor(Math.random() * BK_WORDS.length)];
-      const randPlayer = state.players[Math.floor(Math.random() * state.players.length)];
-      state.bkImposterId = randPlayer ? randPlayer.id : '';
-      bkShowRole = false;
-      if (!skipSave) { saveRoom(); renderBarzKarz(); }
-    }
     function bkToggleMyRole() { bkShowRole = !bkShowRole; renderBarzKarz(); }
     function renderBarzKarz() {
       document.getElementById('bkMyName').textContent = state.me.name;
       const box = document.getElementById('bkMyRoleBox');
-      if (!bkShowRole) { box.textContent = 'اضغط الزر لإظهار دورك السري'; box.className = 'text-xl font-bold text-slate-300 min-h-[70px] flex items-center justify-center'; }
-      else if (state.me.id === state.bkImposterId) { box.textContent = '🚨 أنت «برز كرز» (برا السالفة)!'; box.className = 'text-2xl font-black text-rose-400 min-h-[70px] flex items-center justify-center'; }
-      else { box.textContent = `✅ الكلمة هي: «${state.bkWord}»`; box.className = 'text-2xl font-black text-emerald-400 min-h-[70px] flex items-center justify-center'; }
+      if (!bkShowRole) box.textContent = 'اضغط الزر لإظهار دورك السري';
+      else if (state.me.id === state.bkImposterId) box.textContent = '🚨 أنت «برز كرز» (برا السالفة)!';
+      else box.textContent = `✅ الكلمة هي: «${state.bkWord}»`;
     }
 
-    // صراحة أو تحدي
     function renderTD() {
       const p = state.players[state.tdIndex % state.players.length] || state.me;
       document.getElementById('tdTurnPlayer').textContent = p.name;
@@ -872,12 +739,16 @@
       const arr = type === 'truth' ? TD_TRUTHS : TD_DARES;
       document.getElementById('tdText').textContent = arr[Math.floor(Math.random() * arr.length)];
     }
-    function tdNextTurn() { state.tdIndex++; document.getElementById('tdText').textContent = 'اختر «صراحة» أو «تحدي»!'; saveRoom(); renderTD(); }
+    function tdNextTurn() { state.tdIndex++; saveRoom(); renderTD(); }
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const h = new URLSearchParams((window.location.hash || '').replace('#', ''));
         if (h.get('room')) document.getElementById('joinRoomCode').value = h.get('room');
+        if (h.get('s')) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(h.get('s')))));
+          if (decoded && decoded.roomCode) state = { ...state, ...decoded };
+        }
       } catch (e) {}
     });
   </script>
